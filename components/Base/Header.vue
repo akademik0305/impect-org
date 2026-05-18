@@ -35,7 +35,7 @@
             Subscribe
           </NuxtLink>
           <span class="hidden text-gray-300 sm:inline" aria-hidden="true">|</span>
-          <NuxtLink to="/research" class="font-medium hover:text-brand-navy">
+          <NuxtLink to="/publications" class="font-medium hover:text-brand-navy">
             News
           </NuxtLink>
         </div>

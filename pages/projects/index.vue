@@ -1,5 +1,5 @@
 <script setup>
-import { projects } from '~/data/siteContent'
+import { projects } from '~/data/content'
 
 const categories = [
   'All',
@@ -95,16 +95,17 @@ const statusLabel = (s) => {
     <section class="py-12 sm:py-16">
       <div class="container">
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article
+          <NuxtLink
             v-for="project in filteredProjects"
             :key="project.id"
-            class="flex flex-col border border-neutral-200/90 bg-white"
+            :to="`/projects/${project.slug}`"
+            class="group flex flex-col border border-neutral-200/90 bg-white transition hover:border-neutral-900/30 hover:shadow-md"
           >
             <div class="relative aspect-[16/10] overflow-hidden">
               <img
                 :src="project.image"
                 :alt="project.title"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                 width="900"
                 height="560"
               >
@@ -117,7 +118,7 @@ const statusLabel = (s) => {
                 <span>{{ project.category }}</span>
                 <span>{{ project.budget }}</span>
               </div>
-              <h2 class="mt-2 text-base font-medium text-neutral-900">
+              <h2 class="mt-2 text-base font-medium text-neutral-900 group-hover:underline">
                 {{ project.title }}
               </h2>
               <p class="mt-2 line-clamp-3 flex-1 text-sm text-neutral-600">
@@ -129,14 +130,11 @@ const statusLabel = (s) => {
               <p class="mt-2 text-xs text-neutral-500">
                 {{ project.progress }}% complete
               </p>
-              <NuxtLink
-                :to="`/projects/${project.slug}`"
-                class="mt-4 inline-flex min-h-10 items-center justify-center border border-neutral-900 px-4 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
-              >
+              <span class="mt-4 inline-flex min-h-10 items-center justify-center border border-neutral-900 px-4 text-sm font-medium text-neutral-900 transition group-hover:bg-neutral-900 group-hover:text-white">
                 Read more
-              </NuxtLink>
+              </span>
             </div>
-          </article>
+          </NuxtLink>
         </div>
         <p v-if="filteredProjects.length === 0" class="mt-12 text-center text-sm text-neutral-500">
           No projects found.

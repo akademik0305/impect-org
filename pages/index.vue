@@ -1,26 +1,13 @@
 <script setup lang="ts">
-import { publications, events, fakeImg } from '~/data/siteContent'
+import { projects, events, fakeImg } from '~/data/siteContent'
 
-const pubTypeLabels = {
-  policy_contribution: 'Policy contribution',
-  report: 'Report',
-  policy_brief: 'Policy brief',
-  study: 'Study',
-  analysis: 'Analysis',
-  working_paper: 'Working paper',
+const statusLabels: Record<string, string> = {
+  active: 'Active',
+  completed: 'Completed',
+  planning: 'Planning',
 }
 
-const featuredProjects = computed(() =>
-  publications.slice(0, 6).map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    desc: p.abstract,
-    img: p.image,
-    date: p.date,
-    category: p.category,
-    pubType: p.pubType,
-  })),
-)
+const featuredProjects = computed(() => projects.slice(0, 6))
 
 const upcomingFromSite = computed(() => {
   const u = events
@@ -144,10 +131,10 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
             </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <NuxtLink
-                to="/research"
+                to="/publications"
                 class="inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
               >
-                Explore Research
+                Explore Publications
               </NuxtLink>
               <NuxtLink
                 to="/about"
@@ -204,28 +191,28 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
       </div>
     </section>
 
-    <!-- Featured research + expert briefs -->
+    <!-- Featured projects + expert briefs -->
     <section class="py-14 sm:py-16 lg:py-20">
       <div class="container space-y-12 lg:space-y-16">
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <aside class="lg:col-span-4 lg:border-r lg:border-gray-200 lg:pr-10">
             <p class="section-eyebrow mb-2">
-              Our research
+              Our projects
             </p>
             <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl lg:text-4xl">
               Featured Projects
             </h2>
             <p class="mt-2 text-sm font-semibold text-neutral-900">
-              150+ items in our publications database
+              Active programmes across Uzbekistan
             </p>
             <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-              Explore our latest research findings and policy recommendations.
+              Explore our current and completed projects with partners and measurable results.
             </p>
             <NuxtLink
-              to="/research"
+              to="/projects"
               class="mt-6 inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
             >
-              View All Research
+              View All Projects
             </NuxtLink>
           </aside>
           <div class="lg:col-span-8">
@@ -237,7 +224,7 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
               >
                 <div class="relative aspect-[16/10] overflow-hidden">
                   <img
-                    :src="project.img"
+                    :src="project.image"
                     :alt="project.title"
                     class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     width="600"
@@ -246,18 +233,18 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                 </div>
                 <div class="flex flex-1 flex-col p-4 sm:p-5">
                   <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
-                    <span class="section-eyebrow text-[0.625rem] text-neutral-500">{{ pubTypeLabels[project.pubType] }}</span>
+                    <span class="section-eyebrow text-[0.625rem] text-neutral-500">{{ statusLabels[project.status] }}</span>
                     <span class="hidden sm:inline" aria-hidden="true">·</span>
-                    <span>{{ project.date }}</span>
+                    <span>{{ project.category }}</span>
                   </div>
                   <h3 class="text-lg font-semibold leading-snug text-neutral-900 sm:text-xl">
                     {{ project.title }}
                   </h3>
                   <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
-                    {{ project.desc }}
+                    {{ project.description }}
                   </p>
                   <NuxtLink
-                    :to="`/research/${project.slug}`"
+                    :to="`/projects/${project.slug}`"
                     class="mt-4 inline-flex items-center text-sm font-semibold text-neutral-900 hover:text-neutral-600"
                   >
                     Read More
@@ -281,7 +268,7 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                 Commentary in brief
               </h3>
             </div>
-            <NuxtLink to="/research" class="text-sm font-semibold text-neutral-900 hover:text-neutral-600">
+            <NuxtLink to="/publications" class="text-sm font-semibold text-neutral-900 hover:text-neutral-600">
               More in brief →
             </NuxtLink>
           </div>
