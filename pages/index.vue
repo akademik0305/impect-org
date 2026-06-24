@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { projects, events, fakeImg } from '~/data/siteContent'
+import { events, fakeImg } from '~/data/siteContent'
+
+const { fetchAll } = useProjects()
+const { data: projects } = await useAsyncData('home-projects', () => fetchAll())
 
 const statusLabels: Record<string, string> = {
   active: 'Active',
@@ -7,7 +10,8 @@ const statusLabels: Record<string, string> = {
   planning: 'Planning',
 }
 
-const featuredProjects = computed(() => projects.slice(0, 6))
+const featuredProjects = computed(() => (projects.value ?? []).slice(0, 6))
+const projectCount = computed(() => projects.value?.length ?? 0)
 
 const upcomingFromSite = computed(() => {
   const u = events
@@ -29,12 +33,13 @@ const featuredEvent = computed(() => upcomingFromSite.value[0])
 const moreEvents = computed(() => upcomingFromSite.value.slice(1))
 
 const projectSupporters = [
-  { name: 'Interreg CENTRAL EUROPE', logo: '/partners/interreg.png' },
-  { name: 'Horizon Europe', logo: '/partners/commission.png' },
-  { name: 'Erasmus+', logo: '/partners/erasmus.png' },
-  { name: 'European Solidarity Corps', logo: '/partners/corps.png' },
-  { name: 'Freistaat Thüringen', logo: '/partners/freistaat.png.webp' },
-  { name: 'Auswärtiges Amt', logo: '/partners/auswartigen-amt.png' },
+  { name: 'Horizon Europe', logo: '/partners/commission.png', size: 'horizon' as const },
+  { name: 'UN Democracy Fund (UNDEF)', logo: '/partners/undef.png', size: 'default' as const },
+  { name: 'Interreg CENTRAL EUROPE', logo: '/partners/interreg.png', size: 'default' as const },
+  { name: 'Erasmus+', logo: '/partners/erasmus.png', size: 'erasmus' as const },
+  { name: 'European Solidarity Corps', logo: '/partners/corps.png', size: 'default' as const },
+  { name: 'Freistaat Thüringen', logo: '/partners/freistaat.png.webp', size: 'default' as const },
+  { name: 'Auswärtiges Amt', logo: '/partners/auswartigen-amt.png', size: 'auswaertiges' as const },
 ]
 
 const expertBriefs = [
@@ -113,47 +118,42 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
 
 <template>
   <div class="min-h-screen">
+
     <!-- Hero — minimalist -->
     <section class="border-b border-neutral-200/90">
       <div class="relative container py-14 sm:py-20 lg:py-24">
         <p class="section-eyebrow mb-3 text-neutral-500">
-          Policy research · Events · Publications
+          Capacity Building · Innovation · Local Impact
         </p>
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div class="space-y-6 lg:col-span-7 sm:space-y-8">
             <div class="space-y-4">
-              <h1 class="text-balance text-3xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
-                Thinking ahead for Uzbekistan
+              <h1
+                class="text-balance text-3xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
+                Thinking Ahead for Europe
               </h1>
               <p class="max-w-xl text-pretty text-base leading-relaxed text-neutral-600 sm:text-lg">
-                We are a leading think tank dedicated to research, analysis, and policy recommendations for sustainable development.
+                We bridge the gap between European innovation and grassroots implementation, turning complex strategies
+                into tangible social transformation.
               </p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <NuxtLink
-                to="/publications"
-                class="inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
-              >
-                Explore Publications
+              <NuxtLink to="/projects"
+                class="inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-center text-sm font-medium text-white transition hover:bg-neutral-800">
+                Explore Projects
               </NuxtLink>
-              <NuxtLink
-                to="/about"
-                class="inline-flex min-h-11 items-center justify-center border border-neutral-300 bg-transparent px-6 py-2.5 text-center text-sm font-medium text-neutral-900 transition hover:border-neutral-900"
-              >
+              <NuxtLink to="/about"
+                class="inline-flex min-h-11 items-center justify-center border border-neutral-300 bg-transparent px-6 py-2.5 text-center text-sm font-medium text-neutral-900 transition hover:border-neutral-900">
                 Learn More
               </NuxtLink>
             </div>
           </div>
           <div class="lg:col-span-5">
             <div class="overflow-hidden border border-neutral-200/90 bg-neutral-50">
-              <img
-                :src="heroSide"
-                alt=""
-                class="aspect-[4/3] w-full object-cover sm:aspect-video"
-                width="900"
-                height="600"
-              >
-              <div class="flex items-center justify-between border-t border-neutral-200 px-4 py-3 text-xs text-neutral-500">
+              <img :src="heroSide" alt="" class="aspect-[4/3] w-full object-cover sm:aspect-video" width="900"
+                height="600">
+              <div
+                class="flex items-center justify-between border-t border-neutral-200 px-4 py-3 text-xs text-neutral-500">
                 <span>Year of Impact</span>
                 <span class="font-medium text-neutral-900">2026</span>
               </div>
@@ -166,26 +166,26 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
     <!-- Project supporters -->
     <section class="border-b border-gray-200 bg-white py-8 sm:py-10 lg:py-12">
       <div class="container">
-        <h2 class="mb-6 text-balance px-2 text-center text-base font-bold text-neutral-900 sm:mb-8 sm:text-lg lg:mb-10 lg:text-xl">
+        <h2
+          class="mb-6 text-balance px-2 text-center text-base font-bold text-neutral-900 sm:mb-8 sm:text-lg lg:mb-10 lg:text-xl">
           Our Projects Are Supported By:
         </h2>
         <ul
-          class="supporters-grid grid grid-cols-2 items-center justify-items-center gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-6 lg:gap-x-5 lg:gap-y-0 xl:gap-x-8"
-        >
-          <li
-            v-for="supporter in projectSupporters"
-            :key="supporter.logo"
-            class="flex w-full max-w-[9.5rem] items-center justify-center sm:max-w-[10.5rem] lg:max-w-[11.75rem]"
-          >
-            <img
-              :src="supporter.logo"
-              :alt="supporter.name"
-              class="h-9 w-full max-h-28 object-contain object-center sm:h-11 md:h-12 lg:h-14 xl:h-[4.5rem]"
-              width="188"
-              height="72"
-              loading="lazy"
-              decoding="async"
-            >
+          class="supporters-grid flex flex-wrap items-center justify-center gap-x-6 gap-y-10 sm:gap-x-8 lg:gap-x-10 xl:gap-x-12">
+          <li v-for="supporter in projectSupporters" :key="supporter.logo"
+            class="flex shrink-0 items-center justify-center" :class="{
+              'basis-[46%] sm:basis-auto': supporter.size === 'default',
+              'basis-full sm:basis-auto': supporter.size === 'horizon',
+              'basis-[58%] sm:basis-auto': supporter.size === 'erasmus',
+              'basis-[52%] sm:basis-auto': supporter.size === 'auswaertiges',
+            }">
+            <img :src="supporter.logo" :alt="supporter.name" class="w-auto max-w-full object-contain object-center"
+              :class="{
+                'supporter-logo supporter-logo--horizon': supporter.size === 'horizon',
+                'supporter-logo supporter-logo--default': supporter.size === 'default',
+                'supporter-logo supporter-logo--erasmus': supporter.size === 'erasmus',
+                'supporter-logo supporter-logo--auswaertiges': supporter.size === 'auswaertiges',
+              }" width="220" height="88" loading="lazy" decoding="async">
           </li>
         </ul>
       </div>
@@ -202,38 +202,27 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
             <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl lg:text-4xl">
               Featured Projects
             </h2>
-            <p class="mt-2 text-sm font-semibold text-neutral-900">
-              Active programmes across Uzbekistan
-            </p>
             <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-              Explore our current and completed projects with partners and measurable results.
+              Explore our latest projects and policy recommendations.
             </p>
-            <NuxtLink
-              to="/projects"
-              class="mt-6 inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
-            >
+            <NuxtLink to="/projects"
+              class="mt-6 inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800">
               View All Projects
             </NuxtLink>
           </aside>
           <div class="lg:col-span-8">
             <div class="grid gap-6 sm:grid-cols-2">
-              <article
-                v-for="project in featuredProjects"
-                :key="project.slug"
-                class="group flex h-full flex-col border border-gray-200 bg-white transition hover:border-neutral-900/30 hover:shadow-md"
-              >
+              <article v-for="project in featuredProjects" :key="project.slug"
+                class="group flex h-full flex-col border border-gray-200 bg-white transition hover:border-neutral-900/30 hover:shadow-md">
                 <div class="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    :src="project.image"
-                    :alt="project.title"
-                    class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    width="600"
-                    height="375"
-                  >
+                  <img :src="project.image" :alt="project.title"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" width="600"
+                    height="375">
                 </div>
                 <div class="flex flex-1 flex-col p-4 sm:p-5">
                   <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
-                    <span class="section-eyebrow text-[0.625rem] text-neutral-500">{{ statusLabels[project.status] }}</span>
+                    <span class="section-eyebrow text-[0.625rem] text-neutral-500">{{ statusLabels[project.status]
+                    }}</span>
                     <span class="hidden sm:inline" aria-hidden="true">·</span>
                     <span>{{ project.category }}</span>
                   </div>
@@ -243,12 +232,11 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                   <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
                     {{ project.description }}
                   </p>
-                  <NuxtLink
-                    :to="`/projects/${project.slug}`"
-                    class="mt-4 inline-flex items-center text-sm font-semibold text-neutral-900 hover:text-neutral-600"
-                  >
+                  <NuxtLink :to="`/projects/${project.slug}`"
+                    class="mt-4 inline-flex items-center text-sm font-semibold text-neutral-900 hover:text-neutral-600">
                     Read More
-                    <svg class="ml-1 h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="ml-1 h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor"
+                      viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                   </NuxtLink>
@@ -258,39 +246,6 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
           </div>
         </div>
 
-        <div class="border-t border-gray-200 pt-12 lg:pt-14">
-          <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p class="section-eyebrow mb-1">
-                Expert opinion
-              </p>
-              <h3 class="text-xl font-bold text-neutral-900 sm:text-2xl">
-                Commentary in brief
-              </h3>
-            </div>
-            <NuxtLink to="/publications" class="text-sm font-semibold text-neutral-900 hover:text-neutral-600">
-              More in brief →
-            </NuxtLink>
-          </div>
-          <div class="grid gap-4 md:grid-cols-3">
-            <article
-              v-for="(brief, idx) in expertBriefs"
-              :key="idx"
-              class="flex flex-col border border-gray-200 p-4 sm:p-5 transition hover:border-neutral-900/25"
-            >
-              <time class="text-xs font-medium text-neutral-600">{{ brief.date }}</time>
-              <h4 class="mt-2 text-base font-semibold leading-snug text-neutral-900 sm:text-lg">
-                {{ brief.title }}
-              </h4>
-              <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
-                {{ brief.excerpt }}
-              </p>
-              <p class="mt-3 text-xs text-neutral-600">
-                {{ brief.views }} views
-              </p>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -312,16 +267,11 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
         <div v-if="featuredEvent" class="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <article class="border border-neutral-200/90 bg-white lg:col-span-7">
             <div class="aspect-[21/9] max-h-48 w-full overflow-hidden sm:max-h-none sm:aspect-[2/1] lg:aspect-[16/9]">
-              <img
-                :src="featuredEvent.image"
-                alt=""
-                class="h-full w-full object-cover"
-                width="1200"
-                height="675"
-              >
+              <img :src="featuredEvent.image" alt="" class="h-full w-full object-cover" width="1200" height="675">
             </div>
             <div class="space-y-4 p-5 sm:p-6 lg:p-8">
-              <span class="inline-block bg-neutral-50 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">
+              <span
+                class="inline-block bg-neutral-50 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">
                 {{ featuredEvent.type }}
               </span>
               <h3 class="text-xl font-semibold leading-snug text-neutral-900 sm:text-2xl">
@@ -355,26 +305,22 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                   </li>
                 </ul>
               </div>
-              <NuxtLink
-                :to="`/events/${featuredEvent.slug}`"
-                class="inline-flex w-full min-h-11 items-center justify-center border border-neutral-900 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 sm:w-auto"
-              >
+              <NuxtLink :to="`/events/${featuredEvent.slug}`"
+                class="inline-flex w-full min-h-11 items-center justify-center border border-neutral-900 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 sm:w-auto">
                 Register now
               </NuxtLink>
             </div>
           </article>
 
           <div class="flex flex-col gap-4 lg:col-span-5">
-            <article
-              v-for="event in moreEvents"
-              :key="event.slug"
-              class="flex flex-1 flex-col border border-neutral-200/90 bg-white p-4 sm:p-5"
-            >
+            <article v-for="event in moreEvents" :key="event.slug"
+              class="flex flex-1 flex-col border border-neutral-200/90 bg-white p-4 sm:p-5">
               <div class="flex items-start justify-between gap-3">
                 <h4 class="text-base font-semibold leading-snug text-neutral-900 sm:text-lg">
                   {{ event.title }}
                 </h4>
-                <span class="shrink-0 text-xs font-semibold uppercase tracking-wide text-neutral-500">{{ event.type }}</span>
+                <span class="shrink-0 text-xs font-semibold uppercase tracking-wide text-neutral-500">{{ event.type
+                }}</span>
               </div>
               <p class="mt-2 text-sm text-neutral-600">
                 {{ event.date }} · {{ event.time }}
@@ -382,16 +328,14 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
               <p class="mt-1 text-sm text-neutral-600">
                 {{ event.location }}
               </p>
-              <NuxtLink
-                :to="`/events/${event.slug}`"
-                class="mt-4 inline-flex min-h-10 w-full items-center justify-center border border-neutral-900 px-3 py-2 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white sm:mt-auto sm:w-auto"
-              >
+              <NuxtLink :to="`/events/${event.slug}`"
+                class="mt-4 inline-flex min-h-10 w-full items-center justify-center border border-neutral-900 px-3 py-2 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white sm:mt-auto sm:w-auto">
                 Register now
               </NuxtLink>
             </article>
           </div>
         </div>
-      
+
         <!-- <div class="text-center lg:text-left">
           <NuxtLink
             to="/events"
@@ -456,39 +400,31 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
               Who We Are
             </h2>
             <div class="space-y-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-              <p>We are a team of dedicated researchers, analysts, and policy experts committed to driving positive change in Uzbekistan through evidence-based research and strategic recommendations.</p>
-              <p>Our work spans across various sectors including economic development, social policy, governance, and environmental sustainability.</p>
+              <p>IMPECT e.V. is a German non-profit organization based in Erfurt, Thuringia. We were founded on the
+                conviction that the most brilliant European strategies, whether in climate action, digital transition,
+                or social inclusion, can only succeed when they are effectively translated into local, tangible
+                actions.</p>
+              <p>Operating as an agile hub for capacity building and community engagement, IMPECT e.V. serves as the
+                vital bridge connecting high-level policy and research with the citizens, educators, and local
+                stakeholders who bring them to life.</p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <NuxtLink
-                to="/about"
-                class="inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
-              >
+              <NuxtLink to="/about"
+                class="inline-flex min-h-11 items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800">
                 Learn More About Us
               </NuxtLink>
-              <NuxtLink
-                to="/about"
-                class="inline-flex min-h-11 items-center justify-center border border-neutral-900 px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
-              >
+              <NuxtLink to="/about"
+                class="inline-flex min-h-11 items-center justify-center border border-neutral-900 px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-900 hover:text-white">
                 Contact Us
               </NuxtLink>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <img
-              :src="aboutGridA"
-              alt=""
-              class="aspect-square w-full object-cover sm:aspect-[4/5]"
-              width="500"
-              height="500"
-            >
-            <img
-              :src="aboutGridB"
-              alt=""
-              class="aspect-square w-full translate-y-4 object-cover sm:aspect-[4/5] sm:translate-y-8"
-              width="500"
-              height="500"
-            >
+            <img :src="aboutGridA" alt="" class="aspect-square w-full object-cover sm:aspect-[4/5]" width="500"
+              height="500">
+            <img :src="aboutGridB" alt=""
+              class="aspect-square w-full translate-y-4 object-cover sm:aspect-[4/5] sm:translate-y-8" width="500"
+              height="500">
           </div>
         </div>
       </div>
@@ -504,16 +440,12 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
           Join us in shaping the future of Uzbekistan through collaborative research and impactful policy initiatives.
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <NuxtLink
-            to="/about"
-            class="inline-flex min-h-11 w-full min-w-[200px] items-center justify-center bg-white px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-gray-100 sm:w-auto"
-          >
+          <NuxtLink to="/about"
+            class="inline-flex min-h-11 w-full min-w-[200px] items-center justify-center bg-white px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-gray-100 sm:w-auto">
             Partner With Us
           </NuxtLink>
-          <NuxtLink
-            to="/about"
-            class="inline-flex min-h-11 w-full min-w-[200px] items-center justify-center border border-white px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-          >
+          <NuxtLink to="/about"
+            class="inline-flex min-h-11 w-full min-w-[200px] items-center justify-center border border-white px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto">
             Support Our Work
           </NuxtLink>
         </div>
@@ -528,5 +460,89 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.supporter-logo--default {
+  height: 2.25rem;
+  max-width: 8.5rem;
+}
+
+.supporter-logo--horizon {
+  height: 3.25rem;
+  max-width: 11rem;
+}
+
+.supporter-logo--erasmus {
+  height: 2.75rem;
+  max-width: 12.5rem;
+  transform: scaleX(1.18);
+}
+
+.supporter-logo--auswaertiges {
+  height: 2.75rem;
+  max-width: 10rem;
+}
+
+@media (min-width: 640px) {
+  .supporter-logo--default {
+    height: 2.5rem;
+    max-width: 9.5rem;
+  }
+
+  .supporter-logo--horizon {
+    height: 3.75rem;
+    max-width: 13rem;
+  }
+
+  .supporter-logo--erasmus {
+    height: 3rem;
+    max-width: 14.5rem;
+    transform: scaleX(1.22);
+  }
+
+  .supporter-logo--auswaertiges {
+    height: 3rem;
+    max-width: 11.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .supporter-logo--default {
+    height: 2.875rem;
+    max-width: 10.5rem;
+  }
+
+  .supporter-logo--horizon {
+    height: 4.75rem;
+    max-width: 15.5rem;
+  }
+
+  .supporter-logo--erasmus {
+    height: 3.375rem;
+    max-width: 16.5rem;
+    transform: scaleX(1.25);
+  }
+
+  .supporter-logo--auswaertiges {
+    height: 3.375rem;
+    max-width: 12.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .supporter-logo--horizon {
+    height: 5.5rem;
+    max-width: 17.5rem;
+  }
+
+  .supporter-logo--erasmus {
+    height: 3.625rem;
+    max-width: 18rem;
+  }
+
+  .supporter-logo--auswaertiges {
+    height: 3.75rem;
+    max-width: 13.5rem;
+  }
 }
 </style>

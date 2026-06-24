@@ -109,27 +109,31 @@ const teamMembers = [
   }
 ]
 
-const values = [
+const areasOfWork = [
   {
-    title: "Integrity",
-    description: "Biz o'z ishimizda to'g'rilik, shaffoflik va professionallikni asq qilamiz. Our partners va mijozlarimiz bilan uzoq muddatli ishonchli aloqalarni o'rnatamiz.",
-    icon: "shield"
+    title: 'Capacity Building and Educational Design',
+    description:
+      'At the core of IMPECT e.V. is our ability to design scalable, high-impact educational frameworks. Regardless of the thematic focus, from Industry 4.0 and AI literacy to green skills and social entrepreneurship, we translate complex project methodologies into accessible training modules. We specialize in designing Train-the-Trainer (ToT) frameworks, competency-based curricula, and non-formal education (NFE) toolkits tailored for educators, local communities and authorities.',
+    icon: 'education',
   },
   {
-    title: "Innovation",
-    description: "We continuously seek new approaches and modern methods, delivering positive change through research and practical solutions.",
-    icon: "lightbulb"
+    title: 'Local Piloting and Community Engagement',
+    description:
+      'For research and innovation projects to succeed, local buy-in is critical. IMPECT e.V. excels in bringing projects directly to the community. We act as a local "Living Lab," testing digital platforms, environmental initiatives, and social policies in real-world settings. Through participatory workshops, stakeholder consultations, and co-creation sessions, we ensure that European project outputs are user-centric, validated by end-users, and ready for wide-scale exploitation.',
+    icon: 'community',
   },
   {
-    title: "Collaboration",
-    description: "We value partnership with government, international organizations, business, and civil society.",
-    icon: "users"
+    title: 'Non-formal and Experiential Education',
+    description:
+      'Recognizing the growing need for mental well-being and environmental connection, we strongly champion Non-formal Education. We design and facilitate immersive, nature-based learning experiences that utilize the outdoors as a classroom. These methodologies focus on building team resilience, promoting environmental stewardship, and fostering deep social inclusion, using shared physical challenges to develop soft skills, leadership, and ecological responsibility among youth and adults.',
+    icon: 'nature',
   },
   {
-    title: "Impact",
-    description: "We strive for measurable impact, ensuring our research and recommendations bring positive change to society.",
-    icon: "target"
-  }
+    title: 'Social Inclusion & Civic Dialogue',
+    description:
+      'Drawing on our team\'s extensive background in international development, we implement projects that target the most vulnerable. We design inclusive learning environments that support the integration of migrants, empower women in rural and isolated areas, and engage youth (NEETs). Through community mapping, social accountability training, and dialogue circles, we help marginalized groups overcome barriers to participation and become active, democratic citizens.',
+    icon: 'inclusion',
+  },
 ]
 
 const milestones = [
@@ -209,10 +213,10 @@ const partners = [
             Who We Are
           </h1>
           <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            We are a team of dedicated researchers, analysts, and policy experts committed to driving positive change in Uzbekistan through evidence-based research and strategic recommendations.
+            IMPECT e.V. is a German non-profit organization based in Erfurt, Thuringia. We were founded on the conviction that the most brilliant European strategies, whether in climate action, digital transition, or social inclusion, can only succeed when they are effectively translated into local, tangible actions.
           </p>
           <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Our work spans across various sectors including economic development, social policy, governance, and environmental sustainability.
+            Operating as an agile hub for capacity building and community engagement, IMPECT e.V. serves as the vital bridge connecting high-level policy and research with the citizens, educators, and local stakeholders who bring them to life.
           </p>
         </div>
       </div>
@@ -225,47 +229,78 @@ const partners = [
           <div class="space-y-6">
             <h2 class="text-3xl font-bold text-brand-dark-gray">Our mission</h2>
             <p class="text-gray-600 leading-relaxed">
-              To drive positive change through evidence-based research, in-depth analysis, and practical policy recommendations for sustainable development in Uzbekistan.
+              Our mission is to foster resilient, inclusive, and future-ready communities. We achieve this by empowering individuals through accessible non-formal education, facilitating democratic civic dialogue, and designing innovative capacity-building programmes that equip youth and adults to navigate today's social, digital, and environmental transitions.
             </p>
           </div>
           <div class="space-y-6">
-            <h2 class="text-3xl font-bold text-brand-dark-gray">Our vision</h2>
+            <h2 class="text-3xl font-bold text-brand-dark-gray">Expertise</h2>
             <p class="text-gray-600 leading-relaxed">
-              To become a leading think tank in Central Asia, offering science-based solutions for Uzbekistan’s development and making a real impact on society.
+              While IMPECT e.V. is a dynamic, newly established organization, its foundation is built upon decades of consolidated expertise. Our founding board and core experts bring together over 20 years of collective experience managing, coordinating, and implementing complex international projects across major funding streams, including Horizon Europe, Erasmus+, Interreg, EuropeAid, and United Nations development programs.
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+              We established IMPECT e.V. to create a dedicated, Germany-based vehicle that harnesses this senior-level expertise, providing European consortia with a highly reliable partner for grassroots piloting, educational design, and social impact.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Values -->
+    <!-- Areas of work -->
     <section class="py-20 bg-brand-light-gray">
       <div class="container">
         <div class="text-center mb-12">
           <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark-gray mb-4">
-            Our values
+            Our Areas of Work
           </h2>
           <p class="text-gray-600 max-w-2xl mx-auto">
-            The core values and principles that guide our work.
+            Translating strategy into action through education, engagement, and innovation.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div 
-            v-for="value in values" 
-            :key="value.title"
-            class="text-center space-y-4"
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="area in areasOfWork"
+            :key="area.title"
+            class="space-y-4 bg-white p-6 text-left"
           >
-            <div class="w-16 h-16 bg-brand-navy text-white rounded-full flex items-center justify-center mx-auto">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path v-if="value.icon === 'shield'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                <path v-else-if="value.icon === 'lightbulb'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                <path v-else-if="value.icon === 'users'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                <path v-else-if="value.icon === 'target'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-white">
+              <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  v-if="area.icon === 'education'"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+                />
+                <path
+                  v-else-if="area.icon === 'community'"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+                <path
+                  v-else-if="area.icon === 'nature'"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+                <path
+                  v-else-if="area.icon === 'inclusion'"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                />
               </svg>
             </div>
-            <h3 class="text-xl font-semibold text-brand-dark-gray">{{ value.title }}</h3>
-            <p class="text-gray-600">{{ value.description }}</p>
+            <h3 class="text-lg font-semibold leading-snug text-brand-dark-gray">
+              {{ area.title }}
+            </h3>
+            <p class="text-sm leading-relaxed text-gray-600">
+              {{ area.description }}
+            </p>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 /**
- * Site content — edit this file to add or update projects and publications.
- * No backend: new items are added here as objects in the arrays below.
+ * Site content — static fallback when Supabase is not configured.
+ * Manage live content via /admin (requires Supabase).
  */
 
 /** Deterministic placeholder images (picsum.photos by seed). */

@@ -1,5 +1,7 @@
 <script setup>
-import { publications } from '~/data/content'
+const { fetchAll } = usePublications()
+
+const { data: publications, pending } = await useAsyncData('publications-list', () => fetchAll())
 
 const categories = [
   'All',
@@ -17,7 +19,7 @@ const selectedCategory = ref('All')
 const searchQuery = ref('')
 
 const filteredPublications = computed(() => {
-  let list = publications
+  let list = publications.value ?? []
   if (selectedCategory.value !== 'All') {
     list = list.filter((pub) => pub.category === selectedCategory.value)
   }
@@ -33,7 +35,7 @@ const filteredPublications = computed(() => {
   return list
 })
 
-const featuredPublications = computed(() => publications.filter((p) => p.featured))
+const featuredPublications = computed(() => (publications.value ?? []).filter((p) => p.featured))
 </script>
 
 <template>
@@ -49,7 +51,7 @@ const featuredPublications = computed(() => publications.filter((p) => p.feature
       </div>
     </header>
 
-    <section class="py-12 sm:py-16">
+    <section v-if="featuredPublications.length" class="py-12 sm:py-16">
       <div class="container">
         <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
           Featured
@@ -123,7 +125,11 @@ const featuredPublications = computed(() => publications.filter((p) => p.feature
           </div>
         </div>
 
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <p v-if="pending" class="mt-10 text-center text-sm text-neutral-500">
+          Loading publications…
+        </p>
+
+        <div v-else class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <NuxtLink
             v-for="publication in filteredPublications"
             :key="publication.id"
@@ -162,7 +168,7 @@ const featuredPublications = computed(() => publications.filter((p) => p.feature
         </div>
 
         <p
-          v-if="filteredPublications.length === 0"
+          v-if="!pending && filteredPublications.length === 0"
           class="mt-12 text-center text-sm text-neutral-500"
         >
           No publications found.

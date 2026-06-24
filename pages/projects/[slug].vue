@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { getProjectBySlug, projects } from '~/data/content'
-
 definePageMeta({
   key: (route) => `project-${route.params.slug}`,
 })
 
 const route = useRoute()
 const slug = String(route.params.slug || '')
-const project = getProjectBySlug(slug)
+const { fetchBySlug, fetchAll } = useProjects()
 
-if (!project) {
+const { data: project } = await useAsyncData(`project-${slug}`, () => fetchBySlug(slug))
+
+if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found' })
 }
+
+const { data: allProjects } = await useAsyncData('projects-related', () => fetchAll())
 
 const statusLabel: Record<string, string> = {
   active: 'Active',
@@ -27,18 +29,20 @@ function formatDate(value: string) {
   })
 }
 
-const relatedProjects = projects
-  .filter((p) => p.slug !== project.slug && p.category === project.category)
-  .slice(0, 3)
+const relatedProjects = computed(() =>
+  (allProjects.value ?? [])
+    .filter((p) => p.slug !== project.value!.slug && p.category === project.value!.category)
+    .slice(0, 3),
+)
 
 useHead({
-  title: `${project.title} · Impect`,
-  meta: [{ name: 'description', content: project.description }],
+  title: `${project.value.title} · Impect`,
+  meta: [{ name: 'description', content: project.value.description }],
 })
 </script>
 
 <template>
-  <article class="page-detail min-h-[60vh]">
+  <article v-if="project" class="page-detail min-h-[60vh]">
     <header class="border-b border-neutral-200/80 bg-transparent py-10 sm:py-14">
       <div class="container max-w-3xl">
         <p class="section-eyebrow mb-3 text-neutral-500">

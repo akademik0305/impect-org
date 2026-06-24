@@ -1,5 +1,7 @@
 <script setup>
-import { projects } from '~/data/content'
+const { fetchAll } = useProjects()
+
+const { data: projects, pending } = await useAsyncData('projects-list', () => fetchAll())
 
 const categories = [
   'All',
@@ -25,7 +27,7 @@ const selectedStatus = ref('all')
 const searchQuery = ref('')
 
 const filteredProjects = computed(() => {
-  let list = projects
+  let list = projects.value ?? []
   if (selectedCategory.value !== 'All') {
     list = list.filter((p) => p.category === selectedCategory.value)
   }
@@ -94,7 +96,10 @@ const statusLabel = (s) => {
 
     <section class="py-12 sm:py-16">
       <div class="container">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <p v-if="pending" class="text-center text-sm text-neutral-500">
+          Loading projects…
+        </p>
+        <div v-else class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <NuxtLink
             v-for="project in filteredProjects"
             :key="project.id"
@@ -136,7 +141,7 @@ const statusLabel = (s) => {
             </div>
           </NuxtLink>
         </div>
-        <p v-if="filteredProjects.length === 0" class="mt-12 text-center text-sm text-neutral-500">
+        <p v-if="!pending && filteredProjects.length === 0" class="mt-12 text-center text-sm text-neutral-500">
           No projects found.
         </p>
       </div>

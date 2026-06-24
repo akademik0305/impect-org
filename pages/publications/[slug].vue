@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { getPublicationBySlug, publications } from '~/data/content'
-
 definePageMeta({
   key: (route) => `publication-${route.params.slug}`,
 })
 
 const route = useRoute()
 const slug = String(route.params.slug || '')
-const publication = getPublicationBySlug(slug)
+const { fetchBySlug, fetchAll } = usePublications()
 
-if (!publication) {
+const { data: publication } = await useAsyncData(`publication-${slug}`, () => fetchBySlug(slug))
+
+if (!publication.value) {
   throw createError({ statusCode: 404, statusMessage: 'Publication not found' })
 }
+
+const { data: allPublications } = await useAsyncData('publications-related', () => fetchAll())
 
 const pubTypeLabels: Record<string, string> = {
   policy_contribution: 'Policy contribution',
@@ -30,18 +32,20 @@ function formatDate(value: string) {
   })
 }
 
-const relatedPublications = publications
-  .filter((p) => p.slug !== publication.slug && p.category === publication.category)
-  .slice(0, 3)
+const relatedPublications = computed(() =>
+  (allPublications.value ?? [])
+    .filter((p) => p.slug !== publication.value!.slug && p.category === publication.value!.category)
+    .slice(0, 3),
+)
 
 useHead({
-  title: `${publication.title} · Impect`,
-  meta: [{ name: 'description', content: publication.abstract }],
+  title: `${publication.value.title} · Impect`,
+  meta: [{ name: 'description', content: publication.value.abstract }],
 })
 </script>
 
 <template>
-  <article class="page-detail min-h-[60vh]">
+  <article v-if="publication" class="page-detail min-h-[60vh]">
     <header class="border-b border-neutral-200/80 bg-transparent py-10 sm:py-14">
       <div class="container max-w-3xl">
         <p class="section-eyebrow mb-3 text-neutral-500">
@@ -138,6 +142,7 @@ useHead({
           ← All publications
         </NuxtLink>
         <a
+          v-if="publication.downloadUrl"
           :href="publication.downloadUrl"
           class="inline-flex min-h-10 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
         >

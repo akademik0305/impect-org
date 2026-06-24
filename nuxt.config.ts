@@ -15,7 +15,11 @@ export default defineNuxtConfig({
 
 	ssr: false,
 
-	modules: ["@nuxt/ui"],
+	modules: ["@nuxt/ui", "@nuxtjs/supabase"],
+
+	supabase: {
+		redirect: false,
+	},
 
 	vite: {
 		plugins: [tailwindcss()],

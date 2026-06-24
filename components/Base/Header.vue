@@ -27,7 +27,7 @@
       </div>
     </div>
 
-    <div class="border-b border-gray-200/60 bg-transparent text-brand-dark-gray">
+    <!-- <div class="border-b border-gray-200/60 bg-transparent text-brand-dark-gray">
       <div class="container flex flex-wrap items-center justify-between gap-2 py-2 text-xs sm:text-sm">
         <time :datetime="isoToday" class="text-brand-gray">{{ formatToday }}</time>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -40,7 +40,7 @@
           </NuxtLink>
         </div>
       </div>
-    </div>
+    </div> -->
     <div class="border-b border-gray-200/60 bg-transparent">
     <div class="container">
       <div class="flex items-center justify-between h-16">
@@ -84,11 +84,11 @@
             Projects
           </NuxtLink>
           <NuxtLink 
-            to="/publications" 
+            to="/events" 
             class="text-brand-dark-gray hover:text-brand-navy transition-colors font-medium"
             :class="{ 'text-brand-navy': $route.path.startsWith('/publications') }"
           >
-            Activities
+            Events
           </NuxtLink>
           <NuxtLink 
             to="/volunteer" 
