@@ -48,13 +48,14 @@ const form = reactive({
 
 const saving = ref(false)
 
-if (!isNew.value) {
-  const id = Number(route.params.id)
-  const { data: existing } = await useAsyncData(`admin-project-${id}`, () => fetchById(id))
-  if (!existing.value) {
-    throw createError({ statusCode: 404, statusMessage: 'Project not found' })
-  }
-  const row = existing.value
+const projectId = String(route.params.id)
+const { data: existing, pending: loadingExisting, error: loadError } = useAdminData(
+  projectId === 'new' ? 'admin-project-new' : `admin-project-${projectId}`,
+  () => (projectId === 'new' ? Promise.resolve(null) : fetchById(Number(projectId))),
+)
+
+watch(existing, (row) => {
+  if (!row) return
   Object.assign(form, {
     slug: row.slug,
     title: row.title,
@@ -72,7 +73,7 @@ if (!isNew.value) {
     progress: row.progress,
     published: row.published,
   })
-}
+}, { immediate: true })
 
 watch(() => form.title, (title) => {
   if (isNew.value && title) {
@@ -134,7 +135,17 @@ async function save() {
 
     <h1 class="text-2xl font-semibold text-neutral-900">{{ pageTitle }}</h1>
 
-    <form class="mt-8 space-y-5" @submit.prevent="save">
+    <p v-if="!isNew && loadingExisting" class="mt-4 text-sm text-neutral-500">
+      Loading…
+    </p>
+    <div
+      v-else-if="!isNew && loadError"
+      class="mt-4 border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+    >
+      {{ loadError.message }}
+    </div>
+
+    <form v-else class="mt-8 space-y-5" @submit.prevent="save">
       <div>
         <label class="mb-1 block text-xs font-medium text-neutral-600">Title *</label>
         <UInput v-model="form.title" required class="w-full" />
@@ -191,10 +202,7 @@ async function save() {
           <UInput v-model.number="form.progress" type="number" min="0" max="100" class="w-full" />
         </div>
       </div>
-      <div>
-        <label class="mb-1 block text-xs font-medium text-neutral-600">Image URL</label>
-        <UInput v-model="form.image" placeholder="https://..." class="w-full" />
-      </div>
+      <AdminImageUpload v-model="form.image" folder="projects" label="Rasm" />
       <div>
         <label class="mb-1 block text-xs font-medium text-neutral-600">Body (one paragraph per line)</label>
         <UTextarea v-model="form.bodyText" :rows="5" class="w-full" />

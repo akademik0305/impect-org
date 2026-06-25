@@ -7,7 +7,7 @@ definePageMeta({
 const { fetchAll, remove } = useProjects()
 const toast = useToast()
 
-const { data: projects, refresh, pending } = await useAsyncData('admin-projects', () => fetchAll(true))
+const { data: projects, refresh, pending, error } = useAdminData('admin-projects', () => fetchAll(true))
 
 async function onDelete(id: number, title: string) {
   if (!confirm(`Delete "${title}"?`)) return
@@ -40,6 +40,21 @@ async function onDelete(id: number, title: string) {
 
     <div v-if="pending" class="mt-8 text-sm text-neutral-500">
       Loading…
+    </div>
+
+    <div
+      v-else-if="error"
+      class="mt-8 border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+    >
+      <p class="font-medium">
+        Failed to load projects
+      </p>
+      <p class="mt-1">
+        {{ error.message }}
+      </p>
+      <button type="button" class="mt-3 underline" @click="refresh()">
+        Try again
+      </button>
     </div>
 
     <div v-else class="mt-6 overflow-x-auto border border-neutral-200 bg-white">
@@ -87,7 +102,10 @@ async function onDelete(id: number, title: string) {
         </tbody>
       </table>
       <p v-if="!projects?.length" class="p-8 text-center text-sm text-neutral-500">
-        No projects yet. Add your first one.
+        No projects yet.
+        <NuxtLink to="/admin/projects/new" class="font-medium text-neutral-900 underline">
+          Add your first one
+        </NuxtLink>
       </p>
     </div>
   </div>

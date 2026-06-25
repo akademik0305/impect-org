@@ -19,10 +19,11 @@ export function useProjects() {
 
     const { data, error } = await query
     if (error) {
+      if (includeUnpublished) throw error
       console.warn('[projects] Supabase error, using static fallback:', error.message)
       return staticProjects
     }
-    return (data as DbProject[]).map(mapProject)
+    return (data ?? []).map(mapProject)
   }
 
   async function fetchBySlug(slug: string, includeUnpublished = false): Promise<Project | null> {

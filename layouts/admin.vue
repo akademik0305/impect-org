@@ -68,7 +68,7 @@ async function logout() {
     </aside>
 
     <main class="flex-1 overflow-auto p-6 sm:p-8">
-      <slot />
+      <NuxtPage />
     </main>
   </div>
 </template>

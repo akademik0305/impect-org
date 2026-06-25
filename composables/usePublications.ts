@@ -19,10 +19,11 @@ export function usePublications() {
 
     const { data, error } = await query
     if (error) {
+      if (includeUnpublished) throw error
       console.warn('[publications] Supabase error, using static fallback:', error.message)
       return staticPublications
     }
-    return (data as DbPublication[]).map(mapPublication)
+    return (data ?? []).map(mapPublication)
   }
 
   async function fetchBySlug(slug: string, includeUnpublished = false): Promise<Publication | null> {
