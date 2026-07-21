@@ -1,11 +1,7 @@
-const BUCKET = 'media'
-
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 const PDF_TYPES = ['application/pdf']
 
 export function useMediaUpload() {
-  const client = useSupabaseClient()
-
   async function uploadImage(file: File, folder: 'projects' | 'publications') {
     await ensureAuthSession()
 
@@ -16,17 +12,16 @@ export function useMediaUpload() {
       throw new Error('Rasm hajmi 5 MB dan oshmasligi kerak')
     }
 
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-    const path = `${folder}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`
+    const form = new FormData()
+    form.append('file', file)
+    form.append('folder', folder)
 
-    const { error } = await client.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600',
-      upsert: false,
+    const { url } = await $fetch<{ url: string }>('/api/upload', {
+      method: 'POST',
+      body: form,
+      credentials: 'include',
     })
-    if (error) throw error
-
-    const { data } = client.storage.from(BUCKET).getPublicUrl(path)
-    return data.publicUrl
+    return url
   }
 
   async function uploadPdf(file: File) {
@@ -39,17 +34,16 @@ export function useMediaUpload() {
       throw new Error('PDF hajmi 20 MB dan oshmasligi kerak')
     }
 
-    const path = `documents/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.pdf`
+    const form = new FormData()
+    form.append('file', file)
+    form.append('folder', 'documents')
 
-    const { error } = await client.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600',
-      upsert: false,
-      contentType: 'application/pdf',
+    const { url } = await $fetch<{ url: string }>('/api/upload', {
+      method: 'POST',
+      body: form,
+      credentials: 'include',
     })
-    if (error) throw error
-
-    const { data } = client.storage.from(BUCKET).getPublicUrl(path)
-    return data.publicUrl
+    return url
   }
 
   return { uploadImage, uploadPdf }

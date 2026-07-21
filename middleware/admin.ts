@@ -1,12 +1,8 @@
 export default defineNuxtRouteMiddleware(async (to) => {
-  const session = useSupabaseSession()
-  const client = useSupabaseClient()
+  const { session, refreshSession } = useAdminSession()
 
   if (import.meta.client && !session.value) {
-    const { data } = await client.auth.getSession()
-    if (data.session) {
-      session.value = data.session
-    }
+    await refreshSession()
   }
 
   if (to.path === '/admin/login') {

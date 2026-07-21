@@ -3,13 +3,8 @@ definePageMeta({
   layout: 'login',
 })
 
-const client = useSupabaseClient()
-const session = useSupabaseSession()
-const user = useSupabaseUser()
-const config = useRuntimeConfig()
+const { session, login: loginAdmin, refreshSession } = useAdminSession()
 const toast = useToast()
-
-const isConfigured = computed(() => Boolean(config.public.supabase?.url))
 
 watch(session, (s) => {
   if (s) navigateTo('/admin')
@@ -21,37 +16,15 @@ const loading = ref(false)
 const errorMsg = ref('')
 
 async function syncAuthState() {
-  const { data } = await client.auth.getSession()
-  if (data.session) {
-    session.value = data.session
-    const { data: claimsData } = await client.auth.getClaims()
-    user.value = claimsData?.claims ?? null
-  }
+  await refreshSession()
 }
 
 async function login() {
-  if (!isConfigured.value) {
-    errorMsg.value = 'Supabase is not configured. Add NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_KEY to .env'
-    return
-  }
-
   errorMsg.value = ''
   loading.value = true
   try {
-    const { data, error } = await client.auth.signInWithPassword({
-      email: email.value.trim(),
-      password: password.value,
-    })
-    if (error) throw error
-
-    if (data.session) {
-      session.value = data.session
-      const { data: claimsData } = await client.auth.getClaims()
-      user.value = claimsData?.claims ?? null
-    }
-    else {
-      await syncAuthState()
-    }
+    await loginAdmin(email.value.trim(), password.value)
+    await syncAuthState()
 
     await navigateTo('/admin')
   }
@@ -72,15 +45,8 @@ async function login() {
         Admin login
       </h1>
       <p class="mt-2 text-sm text-neutral-500">
-        Sign in to manage projects and publications.
+        Sign in to manage projects, events and messages.
       </p>
-
-      <div
-        v-if="!isConfigured"
-        class="mt-4 border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
-      >
-        Supabase not configured. Copy <code class="text-xs">.env.example</code> to <code class="text-xs">.env</code> and add your project keys.
-      </div>
 
       <form class="mt-6 space-y-4" @submit.prevent="login">
         <div>
@@ -91,7 +57,6 @@ async function login() {
             placeholder="admin@example.com"
             required
             class="w-full"
-            :disabled="!isConfigured"
           />
         </div>
         <div>
@@ -102,7 +67,6 @@ async function login() {
             placeholder="••••••••"
             required
             class="w-full"
-            :disabled="!isConfigured"
           />
         </div>
         <p v-if="errorMsg" class="text-sm text-red-600">
@@ -112,7 +76,6 @@ async function login() {
           type="submit"
           block
           :loading="loading"
-          :disabled="!isConfigured"
           color="neutral"
         >
           Sign in

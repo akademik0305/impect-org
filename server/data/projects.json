@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "slug": "economic-empowerment",
+    "title": "Expanding economic empowerment test",
+    "description": "A three-year project on women’s economic participation and small business development. test",
+    "body": [
+      "This three-year initiative strengthens women’s economic participation through training, mentoring, and access to finance for small businesses in Uzbekistan. The programme combines classroom learning with on-the-ground coaching so participants can apply skills immediately in their communities.",
+      "A dedicated micro-guarantee window helps early-stage entrepreneurs secure credit where traditional collateral is limited. Partner banks and local business associations work with the project team to review applications and track repayment outcomes.",
+      "Progress is measured through clear KPIs: number of women trained, businesses supported, jobs created, and income growth reported by participants. Quarterly reviews with regional coordinators ensure activities stay aligned with local needs in Fergana and Tashkent.",
+      "Community engagement sessions bring together local government, civil society, and beneficiary groups to discuss barriers to women’s entrepreneurship and agree on practical policy recommendations for district and regional authorities."
+    ],
+    "highlights": [
+      "500+ participants trained",
+      "8 regions covered",
+      "Micro-guarantee window for SMEs",
+      "Quarterly policy dialogue forums"
+    ],
+    "status": "active",
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "region": "Fergana, Tashkent",
+    "partner": "UNDEF",
+    "budget": "$500,000",
+    "image": "/uploads/projects/1784629460158-1e1e2e70.png",
+    "category": "Education",
+    "progress": 65,
+    "published": true,
+    "updated_at": "2026-07-21T10:24:22.549Z"
+  },
+  {
+    "id": 2,
+    "slug": "digital-literacy",
+    "title": "Digital literacy",
+    "description": "Raising digital literacy in rural areas and teaching practical use of technology.",
+    "body": [
+      "Delivered through learning modules, an online platform, and a network of local trainers.",
+      "Quarterly progress reports and participant surveys are conducted."
+    ],
+    "highlights": [
+      "Modules",
+      "Online platform",
+      "Local trainers"
+    ],
+    "status": "active",
+    "start_date": "2024-06-01",
+    "end_date": "2025-12-31",
+    "region": "All regions",
+    "partner": "IT Park",
+    "budget": "$250,000",
+    "image": "https://picsum.photos/seed/projdiglit/900/560",
+    "category": "Education",
+    "progress": 45,
+    "published": true
+  },
+  {
+    "id": 3,
+    "slug": "environmental-protection",
+    "title": "Environmental protection",
+    "description": "A comprehensive project on environmental quality and waste recycling.",
+    "body": [
+      "Tree-planting campaigns, waste sorting, and community sessions are planned."
+    ],
+    "highlights": [
+      "Eco-trails",
+      "Campaigns",
+      "Monitoring"
+    ],
+    "status": "planning",
+    "start_date": "2025-03-01",
+    "end_date": "2027-02-28",
+    "region": "Sirdarya, Jizzakh",
+    "partner": "Greenpeace",
+    "budget": "$750,000",
+    "image": "https://picsum.photos/seed/projenv/900/560",
+    "category": "Environment",
+    "progress": 10,
+    "published": true
+  },
+  {
+    "id": 4,
+    "slug": "healthcare-access",
+    "title": "Access to healthcare",
+    "description": "Quality medical care in remote areas: mobile clinics and telemedicine.",
+    "body": [
+      "Mobile brigade routes and teleconsultation coverage are configured by region."
+    ],
+    "highlights": [
+      "Mobile clinics",
+      "Telemedicine",
+      "Staff plan"
+    ],
+    "status": "active",
+    "start_date": "2023-09-01",
+    "end_date": "2025-08-31",
+    "region": "Karakalpakstan, Khorezm",
+    "partner": "WHO",
+    "budget": "$1,200,000",
+    "image": "https://picsum.photos/seed/projhealth/900/560",
+    "category": "Healthcare",
+    "progress": 80,
+    "published": true
+  },
+  {
+    "id": 5,
+    "slug": "agricultural-innovation",
+    "title": "Agricultural innovation",
+    "description": "Modernizing irrigation and supporting farmers.",
+    "body": [
+      "Pilot farms and a technical assistance package have been introduced."
+    ],
+    "highlights": [
+      "Pilot sites",
+      "Technical assistance",
+      "Export focus"
+    ],
+    "status": "completed",
+    "start_date": "2022-01-01",
+    "end_date": "2024-12-31",
+    "region": "Samarkand, Bukhara",
+    "partner": "FAO",
+    "budget": "$2,000,000",
+    "image": "https://picsum.photos/seed/projagri/900/560",
+    "category": "Agriculture",
+    "progress": 100,
+    "published": true
+  },
+  {
+    "id": 6,
+    "slug": "youth-employment",
+    "title": "Youth employment",
+    "description": "Vocational training, internships, and job placement support.",
+    "body": [
+      "Internship placements and certification with partner companies."
+    ],
+    "highlights": [
+      "Internships",
+      "Certification",
+      "HR partnerships"
+    ],
+    "status": "active",
+    "start_date": "2024-03-01",
+    "end_date": "2026-02-28",
+    "region": "Tashkent city",
+    "partner": "ILO",
+    "budget": "$800,000",
+    "image": "https://picsum.photos/seed/projyouth/900/560",
+    "category": "Employment",
+    "progress": 35,
+    "published": true
+  },
+  {
+    "id": 7,
+    "slug": "cultural-heritage",
+    "title": "Preserving cultural heritage",
+    "description": "Developing museums, historic sites, and cultural tourism.",
+    "body": [
+      "Restoration projects and digital cataloguing phases."
+    ],
+    "highlights": [
+      "Restoration",
+      "Digital archive",
+      "Tourism"
+    ],
+    "status": "planning",
+    "start_date": "2025-06-01",
+    "end_date": "2028-05-31",
+    "region": "Khiva, Bukhara, Samarkand",
+    "partner": "UNESCO",
+    "budget": "$3,500,000",
+    "image": "https://picsum.photos/seed/projculture/900/560",
+    "category": "Culture",
+    "progress": 5,
+    "published": true
+  },
+  {
+    "id": 8,
+    "slug": "renewable-energy",
+    "title": "Renewable energy",
+    "description": "Expanding solar and wind power and clean energy sources.",
+    "body": [
+      "Technical-economic justification and grid integration analyses."
+    ],
+    "highlights": [
+      "Solar",
+      "Grid",
+      "Economic case"
+    ],
+    "status": "active",
+    "start_date": "2024-01-15",
+    "end_date": "2027-01-14",
+    "region": "Navoi, Kashkadarya",
+    "partner": "ADB",
+    "budget": "$5,000,000",
+    "image": "https://picsum.photos/seed/projenergy/900/560",
+    "category": "Energy",
+    "progress": 25,
+    "published": true
+  }
+]

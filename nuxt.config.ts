@@ -15,10 +15,12 @@ export default defineNuxtConfig({
 
 	ssr: false,
 
-	modules: ["@nuxt/ui", "@nuxtjs/supabase"],
+	modules: ["@nuxt/ui"],
 
-	supabase: {
-		redirect: false,
+	runtimeConfig: {
+		adminEmail: process.env.ADMIN_EMAIL,
+		adminPassword: process.env.ADMIN_PASSWORD,
+		sessionSecret: process.env.SESSION_SECRET,
 	},
 
 	vite: {

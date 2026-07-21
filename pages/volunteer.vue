@@ -22,6 +22,8 @@ const interests = [
 
 const submitted = ref(false)
 const submitting = ref(false)
+const submitError = ref('')
+const { submit } = useMessages()
 
 const benefits = [
   {
@@ -51,13 +53,25 @@ const benefits = [
 ]
 
 const submitForm = async () => {
+  submitError.value = ''
   submitting.value = true
-  // TODO: connect to API or email service
-  await new Promise((resolve) => setTimeout(resolve, 600))
-  console.log('Volunteer sign-up:', { ...form })
-  submitting.value = false
-  submitted.value = true
-  Object.assign(form, { name: '', email: '', phone: '', interest: '', message: '' })
+  try {
+    await submit({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      interest: form.interest,
+      message: form.message.trim(),
+    })
+    submitted.value = true
+    Object.assign(form, { name: '', email: '', phone: '', interest: '', message: '' })
+  }
+  catch (e: unknown) {
+    submitError.value = e instanceof Error ? e.message : 'Failed to submit application. Please try again.'
+  }
+  finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -188,6 +202,10 @@ const submitForm = async () => {
               placeholder="A few sentences about your motivation and availability..."
             />
           </div>
+
+          <p v-if="submitError" class="text-sm text-red-600">
+            {{ submitError }}
+          </p>
 
           <button
             type="submit"

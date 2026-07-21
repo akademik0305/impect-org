@@ -9,7 +9,7 @@ const toast = useToast()
 const { fetchById, create, update } = usePublications()
 
 const isNew = computed(() => route.params.id === 'new')
-const pageTitle = computed(() => (isNew.value ? 'New publication' : 'Edit publication'))
+const pageTitle = computed(() => (isNew.value ? 'New event' : 'Edit event'))
 
 const categories = [
   'Economy',
@@ -49,10 +49,10 @@ const form = reactive({
 
 const saving = ref(false)
 
-const publicationId = String(route.params.id)
+const eventId = String(route.params.id)
 const { data: existing, pending: loadingExisting, error: loadError } = useAdminData(
-  publicationId === 'new' ? 'admin-publication-new' : `admin-publication-${publicationId}`,
-  () => (publicationId === 'new' ? Promise.resolve(null) : fetchById(Number(publicationId))),
+  eventId === 'new' ? 'admin-event-new' : `admin-event-${eventId}`,
+  () => (eventId === 'new' ? Promise.resolve(null) : fetchById(Number(eventId))),
 )
 
 watch(existing, (row) => {
@@ -101,13 +101,13 @@ async function save() {
 
     if (isNew.value) {
       await create(payload)
-      toast.add({ title: 'Publication created', color: 'success' })
+      toast.add({ title: 'Event created', color: 'success' })
     }
     else {
       await update(Number(route.params.id), payload)
-      toast.add({ title: 'Publication updated', color: 'success' })
+      toast.add({ title: 'Event updated', color: 'success' })
     }
-    await navigateTo('/admin/publications')
+    await navigateTo('/admin/events')
   }
   catch (e: unknown) {
     toast.add({
@@ -125,8 +125,8 @@ async function save() {
 <template>
   <div class="max-w-2xl">
     <div class="mb-6 flex items-center gap-3">
-      <NuxtLink to="/admin/publications" class="text-sm text-neutral-500 hover:text-neutral-900">
-        ← Publications
+      <NuxtLink to="/admin/events" class="text-sm text-neutral-500 hover:text-neutral-900">
+        ← Events
       </NuxtLink>
     </div>
 
@@ -167,7 +167,7 @@ async function save() {
           </select>
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-neutral-600">Publication type</label>
+          <label class="mb-1 block text-xs font-medium text-neutral-600">Type</label>
           <select v-model="form.pub_type" class="w-full border border-neutral-200 px-3 py-2 text-sm">
             <option v-for="t in pubTypes" :key="t.value" :value="t.value">{{ t.label }}</option>
           </select>
@@ -201,7 +201,7 @@ async function save() {
         <UButton type="submit" color="neutral" :loading="saving">
           Save
         </UButton>
-        <UButton to="/admin/publications" variant="outline" color="neutral">
+        <UButton to="/admin/events" variant="outline" color="neutral">
           Cancel
         </UButton>
       </div>

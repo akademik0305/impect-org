@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "slug": "economic-reform-2025",
+    "title": "Economic reforms: a new phase",
+    "authors": [
+      "Dr. Aziz Karimov",
+      "Dr. Gulnora Saidova"
+    ],
+    "abstract": "An in-depth analysis of the new phase of economic reforms in Uzbekistan and their impact on society.",
+    "body": [
+      "This publication examines the links between structural economic change, stronger market institutions, and a more transparent investment climate.",
+      "Official statistics, surveys, and international comparisons inform the analysis. The conclusions offer short- and medium-term policy recommendations.",
+      "The study can serve policymakers, academia, and business as a reference."
+    ],
+    "category": "Economy",
+    "date": "2025-01-15",
+    "featured": true,
+    "image": "https://picsum.photos/seed/pubeconomic/900/560",
+    "pub_type": "policy_contribution",
+    "download_url": "#",
+    "tags": [
+      "Economy",
+      "Reforms",
+      "Investment"
+    ],
+    "published": true
+  },
+  {
+    "id": 2,
+    "slug": "digital-transformation",
+    "title": "Digital transformation strategy",
+    "authors": [
+      "Dilnoza Rahimova",
+      "Bobur Alimov"
+    ],
+    "abstract": "Pathways to digitize public services and raise citizens’ digital literacy.",
+    "body": [
+      "Digital government services are assessed through integrated user experience and back-office processes.",
+      "Recommendations cover security, personal data protection, and cross-system data exchange.",
+      "A practical roadmap for project and budget planning is included."
+    ],
+    "category": "Technology",
+    "date": "2025-01-10",
+    "featured": true,
+    "image": "https://picsum.photos/seed/pubdigital/900/560",
+    "pub_type": "report",
+    "download_url": "#",
+    "tags": [
+      "Digitization",
+      "Government",
+      "Security"
+    ],
+    "published": true
+  },
+  {
+    "id": 3,
+    "slug": "sustainable-development",
+    "title": "Sustainable Development Goals",
+    "authors": [
+      "Dr. Malika Tashmatova",
+      "Dr. Jamshid Bekmurodov"
+    ],
+    "abstract": "Uzbekistan’s progress and prospects toward the SDGs; environmental challenges and solutions.",
+    "body": [
+      "Indicator trends and regional comparisons are presented for each goal.",
+      "The alignment of climate, energy, and urban policy is discussed in a dedicated chapter.",
+      "A monitoring and reporting model is proposed for partners."
+    ],
+    "category": "Environment",
+    "date": "2025-01-05",
+    "featured": false,
+    "image": "https://picsum.photos/seed/pubsust/900/560",
+    "pub_type": "policy_brief",
+    "download_url": "#",
+    "tags": [
+      "SDGs",
+      "Ecology",
+      "Monitoring"
+    ],
+    "published": true
+  },
+  {
+    "id": 4,
+    "slug": "education-reform",
+    "title": "Modernizing the education system",
+    "authors": [
+      "Dr. Sanobar Akhmedova",
+      "Dr. Rustam Nazarov"
+    ],
+    "abstract": "Building an education system that meets modern demands and adapts international experience.",
+    "body": [
+      "Sector analysis of teacher qualifications, curricula, and assessment systems.",
+      "Recommendations on digital education infrastructure and content standards.",
+      "An equality-of-opportunity index calculated by region."
+    ],
+    "category": "Education",
+    "date": "2024-12-28",
+    "featured": false,
+    "image": "https://picsum.photos/seed/pubedu/900/560",
+    "pub_type": "study",
+    "download_url": "#",
+    "tags": [
+      "Education",
+      "Infrastructure",
+      "Assessment"
+    ],
+    "published": true
+  },
+  {
+    "id": 5,
+    "slug": "healthcare-system",
+    "title": "Healthcare system",
+    "authors": [
+      "Dr. Kamola Umarova",
+      "Dr. Botir Karimov"
+    ],
+    "abstract": "Quality medical care for the population: a strategic approach and health resources.",
+    "body": [
+      "Distribution of workload between primary care and specialized services.",
+      "Indicators on telemedicine and mobile clinic effectiveness.",
+      "Aligning financing sources with public health programmes."
+    ],
+    "category": "Health",
+    "date": "2024-12-20",
+    "featured": false,
+    "image": "https://picsum.photos/seed/pubhealth/900/560",
+    "pub_type": "analysis",
+    "download_url": "#",
+    "tags": [
+      "Healthcare",
+      "Telemedicine",
+      "Population"
+    ],
+    "published": true
+  },
+  {
+    "id": 6,
+    "slug": "agricultural-innovation",
+    "title": "Innovation in agriculture",
+    "authors": [
+      "Dr. Nodirbek Yusupov",
+      "Dr. Zuhra Murodova"
+    ],
+    "abstract": "Modern technologies, food security, and digitalization of the agricultural sector.",
+    "body": [
+      "Analysis of innovative solutions in irrigation, seed production, and logistics chains.",
+      "Financial instruments and guarantee mechanisms for farms.",
+      "Export opportunities and standardization requirements."
+    ],
+    "category": "Agriculture",
+    "date": "2024-12-15",
+    "featured": false,
+    "image": "https://picsum.photos/seed/pubagri/900/560",
+    "pub_type": "working_paper",
+    "download_url": "#",
+    "tags": [
+      "Agriculture",
+      "Logistics",
+      "Export"
+    ],
+    "published": true
+  },
+  {
+    "id": 7,
+    "slug": "social-policy",
+    "title": "Social policy reforms",
+    "authors": [
+      "Dr. Lola Karimova",
+      "Dr. Azizbek Toshmatov"
+    ],
+    "abstract": "Recommendations on social protection, poverty reduction, and social justice.",
+    "body": [
+      "Targeting and cost-effectiveness of social assistance programmes.",
+      "Alignment of labour market and employment policy.",
+      "Policy trials based on data and forecasting models."
+    ],
+    "category": "Social policy",
+    "date": "2024-12-10",
+    "featured": false,
+    "image": "https://picsum.photos/seed/pubsocial/900/560",
+    "pub_type": "policy_brief",
+    "download_url": "#",
+    "tags": [
+      "Social protection",
+      "Employment",
+      "Forecasting"
+    ],
+    "published": true
+  },
+  {
+    "id": 8,
+    "slug": "urban-development",
+    "title": "Urban planning and infrastructure",
+    "authors": [
+      "Dr. Jamshid Bekmurodov",
+      "Dr. Kamola Umarova"
+    ],
+    "abstract": "Approaches to urban development, transport, and managing population flows.",
+    "body": [
+      "Assessments of transport network load and environmental impact.",
+      "Safety and social infrastructure indices in settlements.",
+      "Public-private partnership models and budget priorities."
+    ],
+    "category": "Urban planning",
+    "date": "2024-12-05",
+    "featured": false,
+    "image": "https://picsum.photos/seed/puburban/900/560",
+    "pub_type": "report",
+    "download_url": "#",
+    "tags": [
+      "Transport",
+      "PPP",
+      "Cities"
+    ],
+    "published": true
+  }
+]

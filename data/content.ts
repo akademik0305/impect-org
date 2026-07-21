@@ -1,6 +1,6 @@
 /**
- * Site content — static fallback when Supabase is not configured.
- * Manage live content via /admin (requires Supabase).
+ * Site content — static fallback when admin storage has not been initialized yet.
+ * Manage live content via /admin.
  */
 
 /** Deterministic placeholder images (picsum.photos by seed). */

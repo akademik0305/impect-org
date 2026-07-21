@@ -1,15 +1,11 @@
 export async function ensureAuthSession() {
-  const client = useSupabaseClient()
-  const session = useSupabaseSession()
+  const { session, refreshSession } = useAdminSession()
 
   if (session.value) return session.value
 
-  const { data } = await client.auth.getSession()
-  if (data.session) {
-    session.value = data.session
-    const user = useSupabaseUser()
-    const { data: claimsData } = await client.auth.getClaims()
-    user.value = claimsData?.claims ?? null
+  const nextSession = await refreshSession()
+  if (nextSession) {
+    return nextSession
   }
 
   return session.value
