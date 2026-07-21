@@ -12,14 +12,14 @@ type LoginBody = {
 
 function getAuthConfig() {
   const config = useRuntimeConfig()
-  const email = config.adminEmail
-  const password = config.adminPassword
-  const secret = config.sessionSecret
+  const email = config.adminEmail || process.env.NUXT_ADMIN_EMAIL || process.env.ADMIN_EMAIL
+  const password = config.adminPassword || process.env.NUXT_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD
+  const secret = config.sessionSecret || process.env.NUXT_SESSION_SECRET || process.env.SESSION_SECRET
 
   if (!email || !password || !secret) {
     throw createError({
       statusCode: 500,
-      statusMessage: 'Admin auth is not configured. Set ADMIN_EMAIL, ADMIN_PASSWORD and SESSION_SECRET.',
+      statusMessage: 'Admin auth is not configured. Set ADMIN_EMAIL, ADMIN_PASSWORD and SESSION_SECRET on the server.',
     })
   }
 

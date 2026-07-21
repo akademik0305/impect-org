@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { createError } from 'h3'
 import { projects as staticProjects, publications as staticPublications } from '~/data/content'
 import type { DbProject, DbPublication, ProjectInput, PublicationInput } from '~/types/database'
+import { getBundledDataDir, getRuntimeDataDir } from '~/server/utils/dataDir'
 
 type ContentKind = 'projects' | 'publications'
 
@@ -17,12 +18,12 @@ type ContentInputMap = {
   publications: PublicationInput
 }
 
-function getDataDir() {
-  return join(process.cwd(), 'server', 'data')
+function getRuntimeFilePath(kind: ContentKind) {
+  return join(getRuntimeDataDir(), `${kind}.json`)
 }
 
-function getFilePath(kind: ContentKind) {
-  return join(getDataDir(), `${kind}.json`)
+function getBundledFilePath(kind: ContentKind) {
+  return join(getBundledDataDir(), `${kind}.json`)
 }
 
 function toDbProjects(): DbProject[] {
@@ -72,25 +73,26 @@ function getSeedData<K extends ContentKind>(kind: K): ContentRecordMap[K][] {
   return toDbPublications() as ContentRecordMap[K][]
 }
 
-async function ensureSeedFile<K extends ContentKind>(kind: K) {
-  const dataDir = getDataDir()
-  const filePath = getFilePath(kind)
-  await mkdir(dataDir, { recursive: true })
-
-  if (!existsSync(filePath)) {
-    await writeFile(filePath, JSON.stringify(getSeedData(kind), null, 2), 'utf8')
-  }
+async function readJsonFile<T>(filePath: string): Promise<T | null> {
+  if (!existsSync(filePath)) return null
+  const raw = await readFile(filePath, 'utf8')
+  return JSON.parse(raw) as T
 }
 
 export async function readContent<K extends ContentKind>(kind: K): Promise<ContentRecordMap[K][]> {
-  await ensureSeedFile(kind)
-  const raw = await readFile(getFilePath(kind), 'utf8')
-  return JSON.parse(raw) as ContentRecordMap[K][]
+  const runtimeData = await readJsonFile<ContentRecordMap[K][]>(getRuntimeFilePath(kind))
+  if (runtimeData) return runtimeData
+
+  const bundledData = await readJsonFile<ContentRecordMap[K][]>(getBundledFilePath(kind))
+  if (bundledData) return bundledData
+
+  return getSeedData(kind)
 }
 
 async function writeContent<K extends ContentKind>(kind: K, items: ContentRecordMap[K][]) {
-  await ensureSeedFile(kind)
-  await writeFile(getFilePath(kind), JSON.stringify(items, null, 2), 'utf8')
+  const dataDir = getRuntimeDataDir()
+  await mkdir(dataDir, { recursive: true })
+  await writeFile(getRuntimeFilePath(kind), JSON.stringify(items, null, 2), 'utf8')
 }
 
 export async function listContent<K extends ContentKind>(kind: K, includeUnpublished = false): Promise<ContentRecordMap[K][]> {

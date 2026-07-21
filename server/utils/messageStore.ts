@@ -3,30 +3,26 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createError } from 'h3'
 import type { VolunteerMessage, VolunteerMessageInput } from '~/types/message'
+import { getRuntimeDataDir } from '~/server/utils/dataDir'
 
 function getFilePath() {
-  return join(process.cwd(), 'server', 'data', 'messages.json')
-}
-
-async function ensureFile() {
-  const filePath = getFilePath()
-  const dataDir = join(process.cwd(), 'server', 'data')
-  await mkdir(dataDir, { recursive: true })
-
-  if (!existsSync(filePath)) {
-    await writeFile(filePath, '[]', 'utf8')
-  }
+  return join(getRuntimeDataDir(), 'messages.json')
 }
 
 export async function readMessages(): Promise<VolunteerMessage[]> {
-  await ensureFile()
-  const raw = await readFile(getFilePath(), 'utf8')
+  const filePath = getFilePath()
+  if (!existsSync(filePath)) {
+    return []
+  }
+
+  const raw = await readFile(filePath, 'utf8')
   const items = JSON.parse(raw) as VolunteerMessage[]
   return [...items].sort((left, right) => right.created_at.localeCompare(left.created_at))
 }
 
 async function writeMessages(items: VolunteerMessage[]) {
-  await ensureFile()
+  const dataDir = getRuntimeDataDir()
+  await mkdir(dataDir, { recursive: true })
   await writeFile(getFilePath(), JSON.stringify(items, null, 2), 'utf8')
 }
 

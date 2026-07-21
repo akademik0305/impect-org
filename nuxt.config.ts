@@ -18,9 +18,9 @@ export default defineNuxtConfig({
 	modules: ["@nuxt/ui"],
 
 	runtimeConfig: {
-		adminEmail: process.env.ADMIN_EMAIL,
-		adminPassword: process.env.ADMIN_PASSWORD,
-		sessionSecret: process.env.SESSION_SECRET,
+		adminEmail: '',
+		adminPassword: '',
+		sessionSecret: '',
 	},
 
 	vite: {

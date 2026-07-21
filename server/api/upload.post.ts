@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { createError, readMultipartFormData } from 'h3'
 import { requireAdminSession } from '~/server/utils/adminAuth'
+import { getUploadRootDir, isServerlessRuntime } from '~/server/utils/dataDir'
 
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
 const PDF_TYPES = new Set(['application/pdf'])
@@ -57,13 +58,14 @@ export default defineEventHandler(async (event) => {
 
   const ext = detectExtension(file.filename || '', mimeType)
   const filename = `${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`
-  const relativeDir = join('uploads', folder)
-  const absoluteDir = join(process.cwd(), 'public', relativeDir)
+  const absoluteDir = join(getUploadRootDir(), folder)
 
   await mkdir(absoluteDir, { recursive: true })
   await writeFile(join(absoluteDir, filename), file.data)
 
-  return {
-    url: `/${relativeDir.replace(/\\/g, '/')}/${filename}`,
-  }
+  const url = isServerlessRuntime()
+    ? `/api/uploads/${folder}/${filename}`
+    : `/${join('uploads', folder, filename).replace(/\\/g, '/')}`
+
+  return { url }
 })
