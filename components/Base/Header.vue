@@ -171,7 +171,7 @@
 </template>
 
 <script setup>
-import siteLogo from '~/assets/images/logo/logo.jpg'
+import siteLogo from '~/assets/images/logo/logo.png'
 
 const isoToday = computed(() => new Date().toISOString().slice(0, 10))
 

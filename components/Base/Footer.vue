@@ -138,7 +138,7 @@
 </template>
 
 <script setup>
-import siteLogo from '~/assets/images/logo/logo.jpg'
+import siteLogo from '~/assets/images/logo/logo.png'
 
 const email = ref('')
 
