@@ -171,6 +171,14 @@ server {
 
     client_max_body_size 25M;
 
+    # Runtime uploads (admin orqali yuklangan rasmlar)
+    location ^~ /uploads/ {
+        root /var/www/impect-org;
+        try_files $uri @app_proxy;
+        access_log off;
+        expires 30d;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
@@ -181,6 +189,15 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_cache_bypass $http_upgrade;
+    }
+
+    location @app_proxy {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```

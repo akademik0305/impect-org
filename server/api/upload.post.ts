@@ -64,7 +64,6 @@ export default defineEventHandler(async (event) => {
   await writeFile(join(absoluteDir, filename), file.data)
 
   return {
-    // Served by server/routes/uploads/[...path].get.ts
     url: `/uploads/${folder}/${filename}`,
   }
 })

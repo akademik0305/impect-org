@@ -24,5 +24,5 @@ logs
 !.env.example
 dist/
 
-# Runtime uploads (served via /api/uploads)
-uploads/
+# Runtime uploaded media (project root only — do NOT ignore server/**/uploads routes)
+/uploads/
