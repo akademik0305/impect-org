@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Impect.org — IONOS VPS Cheatsheet</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #111;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    h2 { font-size: 15px; margin: 22px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; page-break-after: avoid; }
+    h3 { font-size: 12px; margin: 14px 0 6px; page-break-after: avoid; }
+    p, li { margin: 4px 0; }
+    ul, ol { padding-left: 18px; margin: 6px 0; }
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10px;
+    }
+    code {
+      background: #f3f3f3;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    pre {
+      background: #f5f5f5;
+      border: 1px solid #e2e2e2;
+      padding: 10px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0f0f0; }
+    .meta { color: #444; margin-bottom: 18px; }
+    .note {
+      background: #fff8e6;
+      border-left: 3px solid #e6a700;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+    .error {
+      background: #fff1f0;
+      border-left: 3px solid #d93025;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Impect.org — IONOS VPS Cheatsheet (AlmaLinux 9)</h1>
+  <div class="meta">
+    <p><strong>Hosting:</strong> IONOS VPS (Webhosting Plus emas)</p>
+    <p><strong>OS:</strong> AlmaLinux 9</p>
+    <p><strong>Stack:</strong> Node.js + Yarn + PM2 + Nginx + Certbot</p>
+    <p><strong>App path:</strong> <code>/var/www/impect-org</code></p>
+  </div>
+
+  <h2>1) VPS ochish</h2>
+  <ol>
+    <li>IONOS’da <strong>VPS S+</strong> tanlang</li>
+    <li>OS: <strong>AlmaLinux 9</strong></li>
+    <li>Root parol / SSH access saqlang</li>
+    <li>VPS IP’ni yozib qo‘ying</li>
+  </ol>
+  <pre>ssh root@VPS_IP</pre>
+
+  <h2>2) Asosiy paketlar</h2>
+  <div class="note">AlmaLinux’da <code>apt</code> yo‘q → <code>dnf</code> ishlatiladi.</div>
+  <pre>dnf update -y
+dnf install -y curl git nginx firewalld nano bind-utils</pre>
+  <div class="error">
+    <strong>Xato:</strong> <code>apt: command not found</code><br/>
+    Sabab: Ubuntu emas, AlmaLinux.<br/>
+    Yechim: <code>apt</code> o‘rniga <code>dnf</code>.
+  </div>
+  <div class="error">
+    <strong>Xato:</strong> <code>nano: command not found</code><br/>
+    Yechim: <code>dnf install -y nano</code>
+  </div>
+
+  <h2>3) Node.js + Yarn + PM2</h2>
+  <pre>dnf module reset nodejs -y
+dnf module enable nodejs:20 -y
+dnf install -y nodejs
+npm install -g yarn pm2
+node -v
+yarn -v</pre>
+  <p>Agar <code>nodejs:20</code> topilmasa:</p>
+  <pre>curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+dnf install -y nodejs
+npm install -g yarn pm2</pre>
+
+  <h2>4) Loyihani yuklash</h2>
+  <pre>mkdir -p /var/www
+cd /var/www
+git clone https://github.com/USER/impect-org.git
+cd impect-org</pre>
+  <p>Git yo‘q bo‘lsa: SFTP orqali <code>/var/www/impect-org</code> ga yuklang.</p>
+
+  <h2>5) .env yaratish</h2>
+  <pre>nano /var/www/impect-org/.env</pre>
+  <pre>ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=kuchli-parol
+SESSION_SECRET=uzun-tasodifiy-string-32plus</pre>
+  <p>Yoki:</p>
+  <pre>cat > /var/www/impect-org/.env &lt;&lt;'EOF'
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=kuchli-parol
+SESSION_SECRET=uzun-tasodifiy-string-32plus
+EOF</pre>
+
+  <h2>6) Build</h2>
+  <pre>cd /var/www/impect-org
+yarn install
+yarn build</pre>
+  <div class="note">
+    Bu loyihada <code>yarn generate</code> ishlatilmaydi.<br/>
+    Sabab: admin API/login bor → Node server kerak.<br/>
+    To‘g‘ri buyruq: <code>yarn build</code>
+  </div>
+
+  <h2>7) PM2 bilan ishga tushirish</h2>
+  <pre>cd /var/www/impect-org
+HOST=0.0.0.0 PORT=3000 pm2 start .output/server/index.mjs --name impect
+pm2 save
+pm2 startup</pre>
+  <p><code>pm2 startup</code> bergan buyruqni ham ishga tushiring.</p>
+  <pre>pm2 status
+curl -I http://127.0.0.1:3000</pre>
+  <p><code>200 OK</code> bo‘lishi kerak.</p>
+  <div class="error">
+    <strong>Xato:</strong> <code>Connection refused</code> (3000)<br/>
+    App o‘chgan yoki restart paytida.
+    <pre>pm2 status
+pm2 logs impect --lines 50
+cd /var/www/impect-org
+pm2 delete impect
+HOST=0.0.0.0 PORT=3000 pm2 start .output/server/index.mjs --name impect
+pm2 save</pre>
+  </div>
+
+  <h2>8) Nginx sozlash</h2>
+  <pre>nano /etc/nginx/conf.d/impect.org.conf</pre>
+  <pre>server {
+    listen 80;
+    listen [::]:80;
+    server_name impect.org www.impect.org;
+
+    client_max_body_size 25M;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}</pre>
+  <pre>nginx -t
+systemctl enable --now nginx
+systemctl restart nginx</pre>
+
+  <h2>9) Firewall</h2>
+  <pre>systemctl enable --now firewalld
+firewall-cmd --permanent --add-service=ssh
+firewall-cmd --permanent --add-service=http
+firewall-cmd --permanent --add-service=https
+firewall-cmd --reload
+firewall-cmd --list-all</pre>
+  <p><code>services</code> ichida: <code>ssh http https</code> bo‘lishi kerak.</p>
+
+  <h2>10) DNS (juda muhim)</h2>
+  <h3>O‘zgartiring</h3>
+  <ul>
+    <li><strong>A</strong> <code>@</code> → VPS IPv4</li>
+    <li><strong>A</strong> <code>www</code> → VPS IPv4</li>
+  </ul>
+  <pre>curl -4 ifconfig.me</pre>
+  <h3>O‘chiring</h3>
+  <ul>
+    <li><strong>AAAA</strong> <code>@</code> (eski Webhosting IPv6)</li>
+    <li><strong>AAAA</strong> <code>www</code> (eski Webhosting IPv6)</li>
+  </ul>
+  <h3>Tegmang</h3>
+  <ul>
+    <li>MX, SPF, DKIM, DMARC</li>
+  </ul>
+  <pre>dig +short A impect.org
+dig +short AAAA impect.org
+dig +short A www.impect.org
+dig +short AAAA www.impect.org</pre>
+  <div class="error">
+    <strong>Xato:</strong> <code>dig: command not found</code><br/>
+    Yechim: <code>dnf install -y bind-utils</code>
+  </div>
+  <div class="error">
+    <strong>Xato:</strong> Certbot <code>unauthorized</code> / IPv6 <code>2001:8d8:...</code><br/>
+    Sabab: domen hali Webhosting’ga qaragan.<br/>
+    Yechim: A → VPS IP, AAAA’ni o‘chirish, 5–15 daqiqa kutish.
+  </div>
+
+  <h2>11) SSL (HTTPS)</h2>
+  <p>EPEL kerak (AlmaLinux’da certbot default yo‘q):</p>
+  <pre>dnf install -y epel-release
+dnf clean all
+dnf makecache
+dnf install -y certbot python3-certbot-nginx</pre>
+  <p>Agar topilmasa:</p>
+  <pre>dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+dnf install -y certbot python3-certbot-nginx</pre>
+  <pre>certbot --nginx -d impect.org -d www.impect.org</pre>
+  <div class="error">
+    <strong>Xato:</strong> <code>No match for argument: certbot</code><br/>
+    EPEL o‘rnatilmagan. Yuqoridagi EPEL qadamini qiling.
+  </div>
+  <div class="error">
+    <strong>Xato:</strong> <code>ERR_SSL_PROTOCOL_ERROR</code><br/>
+    Odatda DNS/AAAA yoki 443 ochiq emasligi.
+    <pre>ss -tlnp | grep -E ':80|:443|:3000'
+firewall-cmd --list-all
+dig +short AAAA impect.org</pre>
+  </div>
+
+  <h2>12) SELinux (502 ning asosiy sababi)</h2>
+  <pre>getsebool httpd_can_network_connect
+setsebool -P httpd_can_network_connect 1
+systemctl stop nginx
+systemctl start nginx
+pm2 restart impect
+curl -Ik https://impect.org</pre>
+  <div class="error">
+    <strong>Xato:</strong> <code>502 Bad Gateway</code><br/>
+    Log’da: <code>connect() to 127.0.0.1:3000 failed (13: Permission denied)</code><br/>
+    → SELinux. <code>setsebool -P httpd_can_network_connect 1</code> majburiy.
+  </div>
+  <pre>getsebool httpd_can_network_connect
+# on bo‘lishi kerak
+tail -n 20 /var/log/nginx/error.log</pre>
+  <p>Vaqtinchalik diagnostika:</p>
+  <pre>setenforce 0
+systemctl restart nginx
+curl -Ik https://impect.org</pre>
+  <p>Ishlasa — SELinux edi. Keyin:</p>
+  <pre>setenforce 1
+setsebool -P httpd_can_network_connect 1
+systemctl restart nginx</pre>
+
+  <h2>13) Yakuniy tekshiruv</h2>
+  <pre>pm2 status
+systemctl status nginx
+curl -I http://127.0.0.1:3000
+curl -Ik https://impect.org
+getsebool httpd_can_network_connect</pre>
+  <ul>
+    <li>https://impect.org</li>
+    <li>https://impect.org/admin/login</li>
+  </ul>
+  <p>Admin’da project o‘zgartiring → 5–10 daqiqa kutib tekshiring. VPS’da eski holatga qaytmasligi kerak.</p>
+
+  <h2>14) Sayt yangilanganda qayta yuklash (UPDATE)</h2>
+  <p>Kod GitHub’ga push qilingach, VPS’da quyidagilar yetadi.</p>
+
+  <h3>Oddiy update (eng ko‘p ishlatiladi)</h3>
+  <pre>cd /var/www/impect-org
+git pull
+yarn install
+yarn build
+pm2 restart impect</pre>
+  <pre>pm2 status
+curl -I http://127.0.0.1:3000
+curl -Ik https://impect.org</pre>
+
+  <h3>pm2 start yoki pm2 restart?</h3>
+  <table>
+    <thead>
+      <tr><th>Holat</th><th>Buyruq</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>App allaqachon PM2 da bor (<code>impect</code> ko‘rinadi)</td><td><code>pm2 restart impect</code></td></tr>
+      <tr><td>Birinchi marta / <code>impect</code> yo‘q</td><td><code>pm2 start</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>Birinchi marta (faqat kerak bo‘lsa):</p>
+  <pre>cd /var/www/impect-org
+HOST=0.0.0.0 PORT=3000 pm2 start .output/server/index.mjs --name impect
+pm2 save</pre>
+
+  <p>Keyingi barcha yangilanishlarda:</p>
+  <pre>pm2 restart impect</pre>
+
+  <div class="note">
+    <code>yarn build</code> dan keyin <strong>har doim</strong> <code>pm2 restart</code> qiling.
+    Aks holda eski build ishlab turadi.
+  </div>
+
+  <h3>Qachon nima kerak?</h3>
+  <ol>
+    <li><code>git pull</code> — yangi kodni olish (har doim)</li>
+    <li><code>yarn install</code> — <code>package.json</code> o‘zgarsa majburiy; shubha bo‘lsa har doim qiling</li>
+    <li><code>yarn build</code> — kod o‘zgarsa majburiy (sahifa, API, admin)</li>
+    <li><code>pm2 restart impect</code> — yangi build’ni ishga tushirish</li>
+  </ol>
+
+  <p>Faqat serverdagi <code>.env</code> o‘zgarsa:</p>
+  <pre># .env ni tahrirlang, keyin:
+pm2 restart impect</pre>
+  <p>(<code>yarn build</code> shart emas)</p>
+
+  <h3>Xato chiqsa</h3>
+  <div class="error">
+    <strong>git pull conflict</strong>
+    <pre>cd /var/www/impect-org
+git status
+git stash
+git pull
+yarn install
+yarn build
+pm2 restart impect</pre>
+  </div>
+  <div class="error">
+    <strong>Build xato bersa</strong>
+    <pre>cd /var/www/impect-org
+rm -rf .nuxt .output node_modules
+yarn install
+yarn build
+pm2 restart impect</pre>
+  </div>
+  <div class="error">
+    <strong>Restart dan keyin 502</strong>
+    <pre>pm2 status
+curl -I http://127.0.0.1:3000
+pm2 logs impect --lines 50
+# agar online emas bo‘lsa:
+pm2 delete impect
+HOST=0.0.0.0 PORT=3000 pm2 start .output/server/index.mjs --name impect
+pm2 save
+systemctl restart nginx</pre>
+  </div>
+
+  <h3>Qisqa cheatsheet (update)</h3>
+  <pre>cd /var/www/impect-org && git pull && yarn install && yarn build && pm2 restart impect</pre>
+
+  <h2>Tezkor buyruqlar</h2>
+  <pre># Holat
+pm2 status
+systemctl status nginx
+curl -I http://127.0.0.1:3000
+curl -Ik https://impect.org
+
+# Restart
+pm2 restart impect
+systemctl restart nginx
+
+# Loglar
+pm2 logs impect --lines 50
+tail -n 50 /var/log/nginx/error.log
+
+# SSL yangilash
+certbot renew --dry-run</pre>
+
+  <h2>Eng ko‘p uchragan xatolar</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Xato</th>
+        <th>Sabab</th>
+        <th>Yechim</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>apt not found</code></td><td>AlmaLinux</td><td><code>dnf</code> ishlatish</td></tr>
+      <tr><td><code>nano not found</code></td><td>o‘rnatilmagan</td><td><code>dnf install -y nano</code></td></tr>
+      <tr><td><code>certbot not found</code></td><td>EPEL yo‘q</td><td><code>epel-release</code> + certbot</td></tr>
+      <tr><td>Certbot unauthorized / IPv6</td><td>DNS eski hostingga</td><td>A→VPS, AAAA o‘chirish</td></tr>
+      <tr><td><code>dig not found</code></td><td>paket yo‘q</td><td><code>dnf install -y bind-utils</code></td></tr>
+      <tr><td><code>ERR_SSL_PROTOCOL_ERROR</code></td><td>DNS/443/SSL</td><td>DNS + firewall + certbot</td></tr>
+      <tr><td><code>502</code> + Permission denied</td><td>SELinux</td><td><code>setsebool -P httpd_can_network_connect 1</code></td></tr>
+      <tr><td><code>502</code> + Connection refused</td><td>Node o‘chgan</td><td>PM2 qayta start</td></tr>
+      <tr><td><code>yarn generate</code> xato</td><td>static build</td><td><code>yarn build</code> ishlatish</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Muhim eslatmalar</h2>
+  <ol>
+    <li><strong>Webhosting Plus</strong> bu app uchun yetmaydi (Node yo‘q).</li>
+    <li><strong>VPS</strong> kerak.</li>
+    <li><code>generate</code> emas — <code>build</code>.</li>
+    <li>AlmaLinux’da SELinux’ni unutmang.</li>
+    <li>Domenni Webhosting’dan VPS’ga DNS orqali o‘tkazing.</li>
+  </ol>
+</body>
+</html>

@@ -13,12 +13,15 @@ export function getBundledDataDir() {
   return join(process.cwd(), 'server', 'data')
 }
 
-/** Writable uploads — /tmp on Vercel/serverless, public/uploads locally. */
+/**
+ * Writable uploads directory.
+ * Kept outside `.output/public` so files survive rebuilds and are served via `/api/uploads`.
+ */
 export function getUploadRootDir() {
   if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
     return join('/tmp', 'impect-uploads')
   }
-  return join(process.cwd(), 'public', 'uploads')
+  return join(process.cwd(), 'uploads')
 }
 
 export function isServerlessRuntime() {

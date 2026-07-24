@@ -39,7 +39,7 @@ const projectSupporters = [
   { name: 'Erasmus+', logo: '/partners/erasmus.png', size: 'erasmus' as const },
   { name: 'European Solidarity Corps', logo: '/partners/corps.png', size: 'default' as const },
   { name: 'Freistaat Thüringen', logo: '/partners/freistaat.png.webp', size: 'default' as const },
-  { name: 'Auswärtiges Amt', logo: '/partners/auswartigen-amt.png', size: 'auswaertiges' as const },
+  // { name: 'The World Bank', logo: '/partners/world-bank.png', size: 'worldbank' as const },
 ]
 
 const expertBriefs = [
@@ -177,14 +177,14 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
               'basis-[46%] sm:basis-auto': supporter.size === 'default',
               'basis-full sm:basis-auto': supporter.size === 'horizon',
               'basis-[58%] sm:basis-auto': supporter.size === 'erasmus',
-              'basis-[52%] sm:basis-auto': supporter.size === 'auswaertiges',
+              'basis-[52%] sm:basis-auto': supporter.size === 'worldbank',
             }">
             <img :src="supporter.logo" :alt="supporter.name" class="w-auto max-w-full object-contain object-center"
               :class="{
                 'supporter-logo supporter-logo--horizon': supporter.size === 'horizon',
                 'supporter-logo supporter-logo--default': supporter.size === 'default',
                 'supporter-logo supporter-logo--erasmus': supporter.size === 'erasmus',
-                'supporter-logo supporter-logo--auswaertiges': supporter.size === 'auswaertiges',
+                'supporter-logo supporter-logo--worldbank': supporter.size === 'worldbank',
               }" width="220" height="88" loading="lazy" decoding="async">
           </li>
         </ul>
@@ -478,9 +478,9 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
   transform: scaleX(1.18);
 }
 
-.supporter-logo--auswaertiges {
+.supporter-logo--worldbank {
   height: 2.75rem;
-  max-width: 10rem;
+  max-width: 11rem;
 }
 
 @media (min-width: 640px) {
@@ -500,9 +500,9 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
     transform: scaleX(1.22);
   }
 
-  .supporter-logo--auswaertiges {
+  .supporter-logo--worldbank {
     height: 3rem;
-    max-width: 11.5rem;
+    max-width: 12.5rem;
   }
 }
 
@@ -523,9 +523,9 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
     transform: scaleX(1.25);
   }
 
-  .supporter-logo--auswaertiges {
+  .supporter-logo--worldbank {
     height: 3.375rem;
-    max-width: 12.5rem;
+    max-width: 13.5rem;
   }
 }
 
@@ -540,9 +540,9 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
     max-width: 18rem;
   }
 
-  .supporter-logo--auswaertiges {
+  .supporter-logo--worldbank {
     height: 3.75rem;
-    max-width: 13.5rem;
+    max-width: 14.5rem;
   }
 }
 </style>

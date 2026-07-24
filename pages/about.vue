@@ -1,112 +1,63 @@
 <script setup>
 import { fakeImg } from '~/data/siteContent'
+import imgZafar from '~/assets/images/team/zafar-saydaliev.png'
+import imgNargiza from '~/assets/images/team/nargiza-khudaynazarova.png'
+import imgShonosir from '~/assets/images/team/shonosir-sharakhmedov.png'
+import imgMaksudali from '~/assets/images/team/maksudali-mekhmonov.png'
 
-// Fake team data
 const teamMembers = [
   {
     id: 1,
-    name: "Dr. Aziz Karimov",
-    role: "Executive Director",
-    bio: "25 years of experience in economic policy and development economics. Former adviser at the Ministry of Economy of Uzbekistan. Speaker at international conferences and author of 50+ academic articles.",
-    expertise: ["Economic policy", "Development strategy", "Investment"],
-    education: "National University of Uzbekistan, PhD",
-    email: "a.karimov@impect.org",
-    phone: "+998 90 123 45 67",
-    image: fakeImg('about-m1', 400, 400),
-    linkedin: "#",
-    twitter: "#"
+    name: 'Zafar Saydaliev',
+    role: 'Director',
+    bio: 'Over 15 years of experience managing large-scale European educational projects. Expert in designing capacity-building programs and coordinating Horizon Europe, Interreg, and Erasmus+ consortia.',
+    expertise: ['EU Grant Management', 'Capacity Building', 'VET Innovation'],
+    education: 'Erfurt University, Master of Public Policy',
+    email: 'head@impect.org',
+    phone: '+49 159 06433096',
+    image: imgZafar,
+    linkedin: '',
+    twitter: '',
   },
   {
     id: 2,
-    name: "Dilnoza Rahimova",
-    role: "Director of Projects",
-    bio: "15 years managing and monitoring international projects. Successfully delivered 30+ projects with the UN, World Bank, and other international partners.",
-    expertise: ["Project management", "Monitoring", "International cooperation"],
-    education: "Tashkent State University of Economics, Master’s",
-    email: "d.rahimova@impect.org",
-    phone: "+998 90 234 56 78",
-    image: fakeImg('about-m2', 400, 400),
-    linkedin: "#",
-    twitter: "#"
+    name: 'Nargiza Khudaynazarova',
+    role: 'Head of Social Development',
+    bio: 'Over 15 years of expertise in international development (World Bank, UNICEF). Specialist in social accountability, gender equality, and empowering vulnerable groups through education.',
+    expertise: ['Social Inclusion', 'Gender Mainstreaming', 'Community Mobilization'],
+    education: 'Fergana State University, BA Philology',
+    email: 'office@impect.org',
+    phone: '+49 155 67505316',
+    image: imgNargiza,
+    linkedin: '',
+    twitter: '',
   },
   {
     id: 3,
-    name: "Bobur Alimov",
-    role: "Lead Researcher",
-    bio: "Expert in big data analysis and statistical modelling. 10 years in AI and machine learning. Active contributor to Uzbekistan’s digital transformation projects.",
-    expertise: ["Data analysis", "AI & ML", "Statistics"],
-    education: "Tashkent University of Information Technologies, PhD",
-    email: "b.alimov@impect.org",
-    phone: "+998 90 345 67 89",
-    image: fakeImg('about-m3', 400, 400),
-    linkedin: "#",
-    twitter: "#"
+    name: 'Shonosir Sharakhmedov',
+    role: 'Operations & Coordination',
+    bio: 'Expert in transnational mobility, digital tools, and operational logistics. Extensive experience managing campaigns across Europe and Central Asia.',
+    expertise: ['Transnational Mobility', 'Youth Engagement', 'Operational Logistics'],
+    education: 'Schmalkalden University, M.S. International Business',
+    email: 'office@impect.org',
+    phone: '+49 176 2735 6919',
+    image: imgShonosir,
+    linkedin: '',
+    twitter: '',
   },
   {
     id: 4,
-    name: "Malika Tashmatova",
-    role: "Communications Manager",
-    bio: "Ommaviy aloqolar va media strategiyasi bo'yicha 12 yillik tajriba. Yirik xalqaro kompaniyalarda PR bo'yicha direktor lavozimlarida ishlagan. Impect.org ning obro'sini oshirish va media aloqalarini rivojlantirish uchun mas'ul.",
-    expertise: ["Ommaviy aloqolar", "Media strategiya", "Kontent marketing"],
-    education: "Uzbekistan State World Languages University, Master’s",
-    email: "m.tashmatova@impect.org",
-    phone: "+998 90 456 78 90",
-    image: fakeImg('about-m4', 400, 400),
-    linkedin: "#",
-    twitter: "#"
+    name: 'Maksudali Mekhmonov',
+    role: 'Lead Researcher & NFE Facilitator',
+    bio: 'Highly skilled in empirical data collection, policy evaluation, and grassroots non-formal education.',
+    expertise: ['Policy Research', 'Data Analysis', 'NFE Facilitation'],
+    education: 'Erfurt University, Master of Public Policy',
+    email: 'office@impect.org',
+    phone: '',
+    image: imgMaksudali,
+    linkedin: '',
+    twitter: '',
   },
-  {
-    id: 5,
-    name: "Dr. Jamshid Bekmurodov",
-    role: "Senior Researcher",
-    bio: "20 years in environmental protection and sustainable development. Expert for the UN Environment Programme. Author of numerous studies on Uzbekistan’s ecological challenges.",
-    expertise: ["Environment", "Sustainable development", "Ecology"],
-    education: "National University of Uzbekistan, PhD",
-    email: "j.bekmurodov@impect.org",
-    phone: "+998 90 567 89 01",
-    image: fakeImg('about-m5', 400, 400),
-    linkedin: "#",
-    twitter: "#"
-  },
-  {
-    id: 6,
-    name: "Dr. Sanobar Akhmedova",
-    role: "Education Specialist",
-    bio: "18 years modernizing education systems and introducing digital learning. Member of the state commission on education reform in Uzbekistan.",
-    expertise: ["Education policy", "Digital education", "EdTech"],
-    education: "Tashkent State Pedagogical University, PhD",
-    email: "s.akhmedova@impect.org",
-    phone: "+998 90 678 90 12",
-    image: fakeImg('about-m6', 400, 400),
-    linkedin: "#",
-    twitter: "#"
-  },
-  {
-    id: 7,
-    name: "Nodirbek Yusupov",
-    role: "Agriculture Specialist",
-    bio: "14 years modernizing agriculture and introducing agrotechnologies. Expert in smart farming and modern irrigation systems.",
-    expertise: ["Agriculture", "Agrotechnology", "Irrigation systems"],
-    education: "Tashkent Institute of Agriculture, Master’s",
-    email: "n.yusupov@impect.org",
-    phone: "+998 90 789 01 23",
-    image: fakeImg('about-m7', 400, 400),
-    linkedin: "#",
-    twitter: "#"
-  },
-  {
-    id: 8,
-    name: "Dr. Kamola Umarova",
-    role: "Health Specialist",
-    bio: "16 years improving healthcare systems and public health. Participated in numerous projects with the World Health Organization.",
-    expertise: ["Health policy", "Public health", "Healthcare systems"],
-    education: "Tashkent Medical Academy, PhD",
-    email: "k.umarova@impect.org",
-    phone: "+998 90 890 12 34",
-    image: fakeImg('about-m8', 400, 400),
-    linkedin: "#",
-    twitter: "#"
-  }
 ]
 
 const areasOfWork = [
@@ -134,39 +85,6 @@ const areasOfWork = [
       'Drawing on our team\'s extensive background in international development, we implement projects that target the most vulnerable. We design inclusive learning environments that support the integration of migrants, empower women in rural and isolated areas, and engage youth (NEETs). Through community mapping, social accountability training, and dialogue circles, we help marginalized groups overcome barriers to participation and become active, democratic citizens.',
     icon: 'inclusion',
   },
-]
-
-const milestones = [
-  {
-    year: "2015",
-    title: "Impect.org founded",
-    description: "The organization was established to conduct research on sustainable development in Uzbekistan."
-  },
-  {
-    year: "2017",
-    title: "First international project",
-    description: "First international project with the UN — research on economic reforms."
-  },
-  {
-    year: "2019",
-    title: "Head office opened",
-    description: "A modern head office and research centre opened in Tashkent."
-  },
-  {
-    year: "2021",
-    title: "50+ projects",
-    description: "More than 50 projects successfully completed across sectors."
-  },
-  {
-    year: "2023",
-    title: "International recognition",
-    description: "Impect.org gained recognition as an internationally respected think tank."
-  },
-  {
-    year: "2025",
-    title: "New strategy",
-    description: "A new development strategy for 2025–2030 was adopted."
-  }
 ]
 
 const partners = [
@@ -327,7 +245,7 @@ const partners = [
             <img 
               :src="member.image" 
               :alt="member.name"
-              class="w-full h-64 object-cover"
+            class="w-full h-64 object-cover object-top"
             />
             <div class="p-6">
               <h3 class="text-xl font-semibold text-brand-dark-gray mb-2">{{ member.name }}</h3>
@@ -349,8 +267,8 @@ const partners = [
 
               <div class="text-sm text-gray-600 space-y-1">
                 <div>{{ member.education }}</div>
-                <div>{{ member.email }}</div>
-                <div>{{ member.phone }}</div>
+                <div v-if="member.email">{{ member.email }}</div>
+                <div v-if="member.phone">{{ member.phone }}</div>
               </div>
 
               <div class="flex gap-3 mt-4">
@@ -373,44 +291,6 @@ const partners = [
                   </svg>
                 </a>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Milestones -->
-    <section class="py-20 bg-brand-light-gray">
-      <div class="container">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark-gray mb-4">
-            Our history
-          </h2>
-          <p class="text-gray-600 max-w-2xl mx-auto">
-            Key milestones on Impect’s journey.
-          </p>
-        </div>
-
-        <div class="relative">
-          <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-brand-navy"></div>
-          <div class="space-y-12">
-            <div 
-              v-for="(milestone, index) in milestones" 
-              :key="milestone.year"
-              class="flex items-center"
-              :class="index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'"
-            >
-              <div class="flex-1" :class="index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'">
-                <div class="bg-white p-6 rounded-xl shadow-lg">
-                  <div class="text-2xl font-bold text-brand-navy mb-2">{{ milestone.year }}</div>
-                  <h3 class="text-xl font-semibold text-brand-dark-gray mb-3">{{ milestone.title }}</h3>
-                  <p class="text-gray-600">{{ milestone.description }}</p>
-                </div>
-              </div>
-              <div class="w-12 h-12 bg-brand-navy text-white rounded-full flex items-center justify-center z-10">
-                <span class="text-sm font-bold">{{ milestone.year.slice(-2) }}</span>
-              </div>
-              <div class="flex-1"></div>
             </div>
           </div>
         </div>
@@ -454,7 +334,7 @@ const partners = [
           Join us
         </h2>
         <p class="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
-          Join the Impect team and contribute to Uzbekistan’s development.
+          Join the Impect team and contribute to European innovation and grassroots social transformation.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <NuxtLink 

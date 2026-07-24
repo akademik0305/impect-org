@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { createError, readMultipartFormData } from 'h3'
 import { requireAdminSession } from '~/server/utils/adminAuth'
-import { getUploadRootDir, isServerlessRuntime } from '~/server/utils/dataDir'
+import { getUploadRootDir } from '~/server/utils/dataDir'
 
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
 const PDF_TYPES = new Set(['application/pdf'])
@@ -63,9 +63,8 @@ export default defineEventHandler(async (event) => {
   await mkdir(absoluteDir, { recursive: true })
   await writeFile(join(absoluteDir, filename), file.data)
 
-  const url = isServerlessRuntime()
-    ? `/api/uploads/${folder}/${filename}`
-    : `/${join('uploads', folder, filename).replace(/\\/g, '/')}`
-
-  return { url }
+  return {
+    // Served by server/routes/uploads/[...path].get.ts
+    url: `/uploads/${folder}/${filename}`,
+  }
 })
