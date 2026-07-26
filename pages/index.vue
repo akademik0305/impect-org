@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { events, fakeImg } from '~/data/siteContent'
+import { fakeImg } from '~/data/siteContent'
 
-const { fetchAll } = useProjects()
-const { data: projects } = await useAsyncData('home-projects', () => fetchAll())
+const { fetchAll: fetchProjects } = useProjects()
+const { fetchAll: fetchEvents } = usePublications()
+
+const { data: projects } = await useAsyncData('home-projects', () => fetchProjects())
+const { data: events } = await useAsyncData('home-events', () => fetchEvents())
 
 const statusLabels: Record<string, string> = {
   active: 'Active',
@@ -10,27 +13,54 @@ const statusLabels: Record<string, string> = {
   planning: 'Planning',
 }
 
+const typeLabels: Record<string, string> = {
+  policy_contribution: 'Policy contribution',
+  report: 'Report',
+  policy_brief: 'Policy brief',
+  study: 'Study',
+  analysis: 'Analysis',
+  working_paper: 'Working paper',
+}
+
 const featuredProjects = computed(() => (projects.value ?? []).slice(0, 6))
 const projectCount = computed(() => projects.value?.length ?? 0)
 
 const upcomingFromSite = computed(() => {
-  const u = events
-    .filter((e) => new Date(e.date) >= new Date())
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-  return u.slice(0, 3).map((e) => ({
+  const list = events.value ?? []
+  if (!list.length) return []
+
+  const today = new Date(new Date().toDateString()).getTime()
+  const upcoming = list
+    .filter((e) => new Date(`${e.date}T12:00:00`).getTime() >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+
+  const source = upcoming.length
+    ? upcoming
+    : [...list].sort((a, b) => {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1
+        return b.date.localeCompare(a.date)
+      })
+
+  return source.slice(0, 3).map((e) => ({
     slug: e.slug,
     title: e.title,
     date: e.date,
-    time: e.time,
-    location: e.location,
-    type: e.type,
-    speakers: e.speakers,
+    type: typeLabels[e.pubType] || e.pubType,
+    speakers: e.authors,
     image: e.image,
+    abstract: e.abstract,
   }))
 })
 
 const featuredEvent = computed(() => upcomingFromSite.value[0])
 const moreEvents = computed(() => upcomingFromSite.value.slice(1))
+
+const homeEventsHeading = computed(() => {
+  const list = events.value ?? []
+  const today = new Date(new Date().toDateString()).getTime()
+  const hasUpcoming = list.some((e) => new Date(`${e.date}T12:00:00`).getTime() >= today)
+  return hasUpcoming ? 'Upcoming events' : 'Events'
+})
 
 const projectSupporters = [
   { name: 'Horizon Europe', logo: '/partners/commission.png', size: 'horizon' as const },
@@ -177,14 +207,12 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
               'basis-[46%] sm:basis-auto': supporter.size === 'default',
               'basis-full sm:basis-auto': supporter.size === 'horizon',
               'basis-[58%] sm:basis-auto': supporter.size === 'erasmus',
-              'basis-[52%] sm:basis-auto': supporter.size === 'worldbank',
             }">
             <img :src="supporter.logo" :alt="supporter.name" class="w-auto max-w-full object-contain object-center"
               :class="{
                 'supporter-logo supporter-logo--horizon': supporter.size === 'horizon',
                 'supporter-logo supporter-logo--default': supporter.size === 'default',
                 'supporter-logo supporter-logo--erasmus': supporter.size === 'erasmus',
-                'supporter-logo supporter-logo--worldbank': supporter.size === 'worldbank',
               }" width="220" height="88" loading="lazy" decoding="async">
           </li>
         </ul>
@@ -257,7 +285,7 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
             Discussions and exchanges
           </p>
           <h2 class="text-2xl font-bold text-neutral-900 sm:text-3xl lg:text-4xl">
-            Upcoming events
+            {{ homeEventsHeading }}
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
             Join our events for the latest trends and research insights.
@@ -283,28 +311,21 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                     When
                   </dt>
                   <dd class="mt-0.5 text-neutral-600">
-                    {{ featuredEvent.date }} · {{ featuredEvent.time }}
+                    {{ featuredEvent.date }}
                   </dd>
                 </div>
-                <div>
+                <div v-if="featuredEvent.speakers?.length">
                   <dt class="font-semibold text-neutral-900">
-                    Where
+                    Speakers
                   </dt>
                   <dd class="mt-0.5 text-neutral-600">
-                    {{ featuredEvent.location }}
+                    {{ featuredEvent.speakers.join(', ') }}
                   </dd>
                 </div>
               </dl>
-              <div v-if="featuredEvent.speakers?.length">
-                <p class="text-sm font-semibold text-neutral-900">
-                  Speakers
-                </p>
-                <ul class="mt-2 list-inside list-disc text-sm text-neutral-600">
-                  <li v-for="s in featuredEvent.speakers" :key="s">
-                    {{ s }}
-                  </li>
-                </ul>
-              </div>
+              <p v-if="featuredEvent.abstract" class="text-sm leading-relaxed text-neutral-600">
+                {{ featuredEvent.abstract }}
+              </p>
               <NuxtLink :to="`/events/${featuredEvent.slug}`"
                 class="inline-flex w-full min-h-11 items-center justify-center border border-neutral-900 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 sm:w-auto">
                 Register now
@@ -323,10 +344,10 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
                 }}</span>
               </div>
               <p class="mt-2 text-sm text-neutral-600">
-                {{ event.date }} · {{ event.time }}
+                {{ event.date }}
               </p>
-              <p class="mt-1 text-sm text-neutral-600">
-                {{ event.location }}
+              <p v-if="event.speakers?.length" class="mt-1 text-sm text-neutral-600">
+                {{ event.speakers.join(', ') }}
               </p>
               <NuxtLink :to="`/events/${event.slug}`"
                 class="mt-4 inline-flex min-h-10 w-full items-center justify-center border border-neutral-900 px-3 py-2 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white sm:mt-auto sm:w-auto">
@@ -458,6 +479,7 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

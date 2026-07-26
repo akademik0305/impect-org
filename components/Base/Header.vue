@@ -1,32 +1,5 @@
 <template>
   <header class="site-header sticky top-0 z-50 border-b border-gray-200/80 bg-white/75 shadow-sm backdrop-blur-md">
-    <div
-      class="border-b border-neutral-800 bg-neutral-900 text-white"
-      role="status"
-      aria-live="polite"
-    >
-      <div class="test-mode-marquee overflow-hidden py-1.5">
-        <div class="test-mode-marquee__track flex w-max">
-          <template
-            v-for="copy in 2"
-            :key="copy"
-          >
-            <span
-              v-for="n in 4"
-              :key="`${copy}-${n}`"
-              class="flex shrink-0 items-center gap-4 px-6 text-xs font-medium tracking-wide sm:text-sm"
-            >
-              This site is currently operating in test mode
-              <span
-                class="size-1 shrink-0 rounded-full bg-white/50"
-                aria-hidden="true"
-              />
-            </span>
-          </template>
-        </div>
-      </div>
-    </div>
-
     <!-- <div class="border-b border-gray-200/60 bg-transparent text-brand-dark-gray">
       <div class="container flex flex-wrap items-center justify-between gap-2 py-2 text-xs sm:text-sm">
         <time :datetime="isoToday" class="text-brand-gray">{{ formatToday }}</time>
@@ -86,7 +59,7 @@
           <NuxtLink 
             to="/events" 
             class="text-brand-dark-gray hover:text-brand-navy transition-colors font-medium"
-            :class="{ 'text-brand-navy': $route.path.startsWith('/publications') }"
+            :class="{ 'text-brand-navy': $route.path.startsWith('/events') }"
           >
             Events
           </NuxtLink>
@@ -142,11 +115,11 @@
               Projects
             </NuxtLink>
             <NuxtLink 
-              to="/publications" 
+              to="/events" 
               class="text-brand-dark-gray hover:text-brand-navy transition-colors font-medium py-2"
               @click="mobileMenuOpen = false"
             >
-              Activities
+              Events
             </NuxtLink>
             <NuxtLink 
               to="/volunteer" 
@@ -173,17 +146,6 @@
 <script setup>
 import siteLogo from '~/assets/images/logo/logo.png'
 
-const isoToday = computed(() => new Date().toISOString().slice(0, 10))
-
-const formatToday = computed(() =>
-  new Intl.DateTimeFormat('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date()),
-)
-
 const mobileMenuOpen = ref(false)
 
 const toggleMobileMenu = () => {
@@ -194,32 +156,3 @@ watch(() => useRoute().path, () => {
   mobileMenuOpen.value = false
 })
 </script>
-
-<style scoped>
-.test-mode-marquee__track {
-  animation: test-mode-marquee 32s linear infinite;
-}
-
-.test-mode-marquee:hover .test-mode-marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes test-mode-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .test-mode-marquee__track {
-    animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-  }
-}
-</style>

@@ -50,8 +50,8 @@
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/publications" class="text-gray-300 hover:text-white transition-colors text-sm">
-                Activities
+              <NuxtLink to="/events" class="text-gray-300 hover:text-white transition-colors text-sm">
+                Events
               </NuxtLink>
             </li>
             <li>
@@ -127,9 +127,9 @@
             <NuxtLink to="/impressum" class="text-gray-400 hover:text-white transition-colors">
               Impressum
             </NuxtLink>
-            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <NuxtLink to="/datenschutz" class="text-gray-400 hover:text-white transition-colors">
               Datenschutzerklärung (Privacy Policy)
-            </a>
+            </NuxtLink>
           </div>
         </div>
       </div>

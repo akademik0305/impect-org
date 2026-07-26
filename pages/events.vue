@@ -1,5 +1,7 @@
-<script setup>
-import { events } from '~/data/siteContent'
+<script setup lang="ts">
+const { fetchAll } = usePublications()
+
+const { data: events, pending } = await useAsyncData('events-list', () => fetchAll())
 
 const categories = [
   'All',
@@ -10,55 +12,74 @@ const categories = [
   'Health',
   'Agriculture',
   'Social policy',
+  'Urban planning',
 ]
 
 const types = [
   'All',
-  'Conference',
-  'Seminar',
-  'Meeting',
-  'Workshop',
-  'Summit',
-  'Panel discussion',
-  'Roundtable',
+  'policy_contribution',
+  'report',
+  'policy_brief',
+  'study',
+  'analysis',
+  'working_paper',
 ]
+
+const typeLabels: Record<string, string> = {
+  policy_contribution: 'Policy contribution',
+  report: 'Report',
+  policy_brief: 'Policy brief',
+  study: 'Study',
+  analysis: 'Analysis',
+  working_paper: 'Working paper',
+}
 
 const selectedCategory = ref('All')
 const selectedType = ref('All')
 const searchQuery = ref('')
 
 const filteredEvents = computed(() => {
-  let list = events
+  let list = events.value ?? []
   if (selectedCategory.value !== 'All') {
     list = list.filter((e) => e.category === selectedCategory.value)
   }
   if (selectedType.value !== 'All') {
-    list = list.filter((e) => e.type === selectedType.value)
+    list = list.filter((e) => e.pubType === selectedType.value)
   }
   if (searchQuery.value) {
     const q = searchQuery.value.toLowerCase()
     list = list.filter(
       (e) =>
         e.title.toLowerCase().includes(q)
-        || e.description.toLowerCase().includes(q)
-        || e.location.toLowerCase().includes(q)
-        || e.speakers.some((s) => s.toLowerCase().includes(q)),
+        || e.abstract.toLowerCase().includes(q)
+        || e.authors.some((a) => a.toLowerCase().includes(q))
+        || e.tags.some((t) => t.toLowerCase().includes(q)),
     )
   }
-  return [...list].sort((a, b) => new Date(a.date) - new Date(b.date))
+  return [...list].sort((a, b) => a.date.localeCompare(b.date))
 })
 
-const featuredEvents = computed(() => events.filter((e) => e.featured))
+const featuredEvents = computed(() => (events.value ?? []).filter((e) => e.featured))
+
+function eventTime(date: string) {
+  return new Date(`${date}T12:00:00`).getTime()
+}
+
+const todayStart = computed(() => new Date(new Date().toDateString()).getTime())
 
 const upcomingEvents = computed(() =>
-  filteredEvents.value.filter((e) => new Date(e.date) >= new Date()),
+  filteredEvents.value.filter((e) => eventTime(e.date) >= todayStart.value),
 )
 
 const pastEvents = computed(() =>
-  filteredEvents.value.filter((e) => new Date(e.date) < new Date()),
+  filteredEvents.value.filter((e) => eventTime(e.date) < todayStart.value),
 )
 
-const formatDate = (dateString) => {
+const allEventsSorted = computed(() =>
+  [...filteredEvents.value].sort((a, b) => b.date.localeCompare(a.date)),
+)
+
+function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
@@ -66,11 +87,8 @@ const formatDate = (dateString) => {
   })
 }
 
-const regTone = (event) => {
-  const pct = (event.registered / event.capacity) * 100
-  if (pct >= 90) return 'text-red-600'
-  if (pct >= 70) return 'text-amber-600'
-  return 'text-emerald-700'
+function typeLabel(value: string) {
+  return typeLabels[value] || value
 }
 </script>
 
@@ -82,12 +100,12 @@ const regTone = (event) => {
           Events
         </h1>
         <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-          Forums, seminars, and meetings — agendas and speakers on each event page.
+          Forums, seminars, and meetings — details on each event page.
         </p>
       </div>
     </header>
 
-    <section class="py-12 sm:py-16">
+    <section v-if="featuredEvents.length" class="py-12 sm:py-16">
       <div class="container">
         <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
           Featured
@@ -108,31 +126,26 @@ const regTone = (event) => {
               >
             </div>
             <div class="p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="text-neutral-500">{{ event.category }}</span>
-                <span :class="regTone(event)">{{ event.registered }}/{{ event.capacity }}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+                <span>{{ event.category }}</span>
+                <span>{{ typeLabel(event.pubType) }}</span>
               </div>
               <h3 class="mt-2 text-lg font-medium text-neutral-900">
                 {{ event.title }}
               </h3>
               <p class="mt-2 line-clamp-2 text-sm text-neutral-600">
-                {{ event.description }}
+                {{ event.abstract }}
               </p>
               <p class="mt-3 text-xs text-neutral-500">
-                {{ formatDate(event.date) }}, {{ event.time }} · {{ event.location }}
+                {{ formatDate(event.date) }}
+                <span v-if="event.authors.length"> · {{ event.authors.join(', ') }}</span>
               </p>
-              <div class="mt-4 flex flex-wrap gap-2">
+              <div class="mt-4">
                 <NuxtLink
                   :to="`/events/${event.slug}`"
-                  class="inline-flex min-h-10 flex-1 items-center justify-center bg-neutral-900 px-4 text-sm font-medium text-white transition hover:bg-neutral-800 sm:flex-none"
+                  class="inline-flex min-h-10 items-center justify-center bg-neutral-900 px-4 text-sm font-medium text-white transition hover:bg-neutral-800"
                 >
                   Read more
-                </NuxtLink>
-                <NuxtLink
-                  :to="`/events/${event.slug}`"
-                  class="inline-flex min-h-10 flex-1 items-center justify-center border border-neutral-200 px-4 text-sm font-medium text-neutral-900 transition hover:border-neutral-900 sm:flex-none"
-                >
-                  Register
                 </NuxtLink>
               </div>
             </div>
@@ -163,7 +176,7 @@ const regTone = (event) => {
             class="min-h-10 w-full border border-neutral-200 bg-white px-3 text-sm focus:border-neutral-900 focus:outline-none lg:w-48"
           >
             <option v-for="t in types" :key="t" :value="t">
-              {{ t }}
+              {{ t === 'All' ? 'All' : typeLabel(t) }}
             </option>
           </select>
         </div>
@@ -173,11 +186,17 @@ const regTone = (event) => {
     <section class="py-12 sm:py-16">
       <div class="container">
         <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          Upcoming
+          {{ upcomingEvents.length ? 'Upcoming' : 'All events' }}
         </h2>
-        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <p v-if="pending" class="mt-6 text-sm text-neutral-500">
+          Loading events…
+        </p>
+        <p v-else-if="!allEventsSorted.length" class="mt-6 text-sm text-neutral-500">
+          No events yet.
+        </p>
+        <div v-else class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <article
-            v-for="event in upcomingEvents"
+            v-for="event in (upcomingEvents.length ? upcomingEvents : allEventsSorted)"
             :key="event.id"
             class="flex flex-col border border-neutral-200/90 bg-white"
           >
@@ -193,16 +212,16 @@ const regTone = (event) => {
             <div class="flex flex-1 flex-col p-5">
               <div class="flex justify-between text-xs text-neutral-500">
                 <span>{{ event.category }}</span>
-                <span>{{ event.type }}</span>
+                <span>{{ typeLabel(event.pubType) }}</span>
               </div>
               <h3 class="mt-2 text-base font-medium text-neutral-900">
                 {{ event.title }}
               </h3>
               <p class="mt-2 line-clamp-2 flex-1 text-sm text-neutral-600">
-                {{ event.description }}
+                {{ event.abstract }}
               </p>
               <p class="mt-3 text-xs text-neutral-500">
-                {{ formatDate(event.date) }} · {{ event.location }}
+                {{ formatDate(event.date) }}
               </p>
               <NuxtLink
                 :to="`/events/${event.slug}`"
@@ -216,7 +235,7 @@ const regTone = (event) => {
       </div>
     </section>
 
-    <section v-if="pastEvents.length" class="border-t border-neutral-200/80 py-12 sm:py-16">
+    <section v-if="upcomingEvents.length && pastEvents.length" class="border-t border-neutral-200/80 py-12 sm:py-16">
       <div class="container">
         <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
           Past
@@ -261,6 +280,7 @@ const regTone = (event) => {
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

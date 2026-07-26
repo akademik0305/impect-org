@@ -1,5 +1,4 @@
 <script setup>
-import { fakeImg } from '~/data/siteContent'
 import imgZafar from '~/assets/images/team/zafar-saydaliev.png'
 import imgNargiza from '~/assets/images/team/nargiza-khudaynazarova.png'
 import imgShonosir from '~/assets/images/team/shonosir-sharakhmedov.png'
@@ -97,32 +96,32 @@ const partners = [
   {
     name: "UN Democracy Fund (UNDEF)",
     type: "International organization",
-    logo: fakeImg('partner-undef', 280, 120),
+    logo: '/partners/undef.png',
   },
   {
     name: "World Bank",
     type: "International organization",
-    logo: fakeImg('partner-wb', 280, 120),
+    logo: '/partners/world-bank.svg',
   },
   {
-    name: "Ministry of Economy of Uzbekistan",
+    name: "European Commission",
+    type: "International organization",
+    logo: '/partners/commission.png',
+  },
+  {
+    name: "Thüringer Ministerium für Bildung, Jugend und Sport",
     type: "Government agency",
-    logo: fakeImg('partner-moe', 280, 120),
+    logo: '/partners/freistaat.png.webp',
   },
   {
-    name: "National University of Uzbekistan",
-    type: "Educational institution",
-    logo: fakeImg('partner-nuu', 280, 120),
-  },
-  {
-    name: "IT Park",
-    type: "Technology hub",
-    logo: fakeImg('partner-itpark', 280, 120),
+    name: "JUGEND für Europa",
+    type: "National Agency",
+    logo: '/partners/jugend-fuer-europa.svg',
   },
   {
     name: "Asian Development Bank",
     type: "International organization",
-    logo: fakeImg('partner-adb', 280, 120),
+    logo: '/partners/adb.svg',
   }
 ]
 </script>
@@ -370,6 +369,7 @@ const partners = [
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

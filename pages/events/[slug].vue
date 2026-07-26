@@ -1,48 +1,77 @@
 <script setup lang="ts">
-import { getEventBySlug } from '~/data/siteContent'
+definePageMeta({
+  key: (route) => `event-${route.params.slug}`,
+})
 
 const route = useRoute()
 const slug = String(route.params.slug || '')
-const event = getEventBySlug(slug)
-if (!event) {
+const { fetchBySlug, fetchAll } = usePublications()
+
+const { data: event } = await useAsyncData(`event-${slug}`, () => fetchBySlug(slug))
+
+if (!event.value) {
   throw createError({ statusCode: 404, statusMessage: 'Event not found' })
 }
 
-const formatDate = (d: string) => {
-  return new Date(d).toLocaleDateString('en-GB', {
+const { data: allEvents } = await useAsyncData('events-related', () => fetchAll())
+
+const typeLabels: Record<string, string> = {
+  policy_contribution: 'Policy contribution',
+  report: 'Report',
+  policy_brief: 'Policy brief',
+  study: 'Study',
+  analysis: 'Analysis',
+  working_paper: 'Working paper',
+}
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   })
 }
 
-const full = event.registered >= event.capacity
+const relatedEvents = computed(() =>
+  (allEvents.value ?? [])
+    .filter((item) => item.slug !== event.value!.slug && item.category === event.value!.category)
+    .slice(0, 3),
+)
 
 useHead({
-  title: `${event.title} · Impect`,
+  title: `${event.value.title} · Impect`,
+  meta: [{ name: 'description', content: event.value.abstract }],
 })
 </script>
 
 <template>
-  <article class="page-detail min-h-[60vh]">
+  <article v-if="event" class="page-detail min-h-[60vh]">
     <header class="border-b border-neutral-200/80 bg-transparent py-10 sm:py-14">
       <div class="container max-w-3xl">
         <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          {{ event.type }} · {{ event.category }}
+          {{ typeLabels[event.pubType] || event.pubType }} · {{ event.category }}
         </p>
         <h1 class="mt-3 text-balance text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl md:text-4xl">
           {{ event.title }}
         </h1>
         <p class="mt-4 text-base leading-relaxed text-neutral-600">
-          {{ event.description }}
+          {{ event.abstract }}
         </p>
         <ul class="mt-6 space-y-2 text-sm text-neutral-600">
-          <li>{{ formatDate(event.date) }}, {{ event.time }}</li>
-          <li>{{ event.location }}</li>
-          <li>
-            Registered: {{ event.registered }} / {{ event.capacity }}
+          <li>{{ formatDate(event.date) }}</li>
+          <li v-if="event.authors.length">
+            {{ event.authors.join(' · ') }}
           </li>
         </ul>
+        <div v-if="event.tags.length" class="mt-4 flex flex-wrap gap-2">
+          <span
+            v-for="tag in event.tags"
+            :key="tag"
+            class="border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs text-neutral-600"
+          >
+            {{ tag }}
+          </span>
+        </div>
       </div>
     </header>
 
@@ -63,25 +92,21 @@ useHead({
         </p>
       </div>
 
-      <div v-if="event.speakers.length" class="mt-10">
+      <div
+        v-if="relatedEvents.length"
+        class="mt-12 border-t border-neutral-200 pt-8"
+      >
         <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-500">
-          Speakers
+          Related events
         </h2>
-        <ul class="mt-3 list-inside list-disc text-neutral-700">
-          <li v-for="s in event.speakers" :key="s">
-            {{ s }}
-          </li>
-        </ul>
-      </div>
-
-      <div v-if="event.agenda.length" class="mt-10 border border-neutral-200/90 bg-white">
-        <h2 class="border-b border-neutral-200 px-5 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-500">
-          Agenda
-        </h2>
-        <ul class="divide-y divide-neutral-100">
-          <li v-for="(row, i) in event.agenda" :key="i" class="flex gap-4 px-5 py-3 text-sm">
-            <span class="shrink-0 font-medium text-neutral-900">{{ row.time }}</span>
-            <span class="text-neutral-600">{{ row.title }}</span>
+        <ul class="mt-4 space-y-3">
+          <li v-for="item in relatedEvents" :key="item.slug">
+            <NuxtLink
+              :to="`/events/${item.slug}`"
+              class="text-sm font-medium text-neutral-900 underline-offset-4 hover:underline"
+            >
+              {{ item.title }}
+            </NuxtLink>
           </li>
         </ul>
       </div>
@@ -91,11 +116,13 @@ useHead({
           ← All events
         </NuxtLink>
         <a
-          :href="event.registrationUrl"
-          class="inline-flex min-h-10 items-center justify-center bg-neutral-900 px-6 text-sm font-medium text-white opacity-100 transition hover:bg-neutral-800"
-          :class="{ 'pointer-events-none opacity-40': full }"
+          v-if="event.downloadUrl && event.downloadUrl !== '#'"
+          :href="event.downloadUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-10 items-center justify-center bg-neutral-900 px-6 text-sm font-medium text-white transition hover:bg-neutral-800"
         >
-          {{ full ? 'Fully booked' : 'Register' }}
+          Open link
         </a>
       </div>
     </div>
