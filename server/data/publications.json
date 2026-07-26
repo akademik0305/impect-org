@@ -2,7 +2,7 @@
   {
     "id": 1,
     "slug": "economic-reform-2025",
-    "title": "Economic reforms: a new phase",
+    "title": "test event",
     "authors": [
       "Dr. Aziz Karimov",
       "Dr. Gulnora Saidova"
@@ -16,7 +16,7 @@
     "category": "Economy",
     "date": "2025-01-15",
     "featured": true,
-    "image": "https://picsum.photos/seed/pubeconomic/900/560",
+    "image": "/uploads/publications/1785064029060-2b2f33ea.png",
     "pub_type": "policy_contribution",
     "download_url": "#",
     "tags": [
@@ -24,7 +24,8 @@
       "Reforms",
       "Investment"
     ],
-    "published": true
+    "published": true,
+    "updated_at": "2026-07-26T11:07:13.190Z"
   },
   {
     "id": 2,
