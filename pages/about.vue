@@ -16,6 +16,7 @@ const teamMembers = [
     email: 'head@impect.org',
     phone: '+49 159 06433096',
     image: imgZafar,
+    imagePosition: 'object-[center_12%]',
     linkedin: '',
     twitter: '',
   },
@@ -29,9 +30,11 @@ const teamMembers = [
     email: 'office@impect.org',
     phone: '+49 155 67505316',
     image: imgNargiza,
+    imagePosition: 'object-[center_20%]',
     linkedin: '',
     twitter: '',
   },
+
   {
     id: 3,
     name: 'Shonosir Sharakhmedov',
@@ -41,7 +44,9 @@ const teamMembers = [
     education: 'Schmalkalden University, M.S. International Business',
     email: 'office@impect.org',
     phone: '+49 176 2735 6919',
-    image: imgShonosir,
+    // Files were swapped on disk — map to the correct portrait
+    image: imgMaksudali,
+    imagePosition: 'object-[center_18%]',
     linkedin: '',
     twitter: '',
   },
@@ -54,7 +59,8 @@ const teamMembers = [
     education: 'Erfurt University, Master of Public Policy',
     email: 'office@impect.org',
     phone: '',
-    image: imgMaksudali,
+    image: imgShonosir,
+    imagePosition: 'object-top',
     linkedin: '',
     twitter: '',
   },
@@ -236,18 +242,23 @@ const partners = [
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
           <div 
             v-for="member in teamMembers" 
             :key="member.id"
-            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+            class="flex flex-col overflow-hidden rounded-xl bg-white shadow-lg transition-shadow hover:shadow-xl"
           >
-            <img 
-              :src="member.image" 
-              :alt="member.name"
-            class="w-full h-64 object-cover object-top"
-            />
-            <div class="p-6">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-100">
+              <img
+                :src="member.image"
+                :alt="member.name"
+                class="h-full w-full object-cover"
+                :class="member.imagePosition || 'object-top'"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="flex flex-1 flex-col p-6">
               <h3 class="text-xl font-semibold text-brand-dark-gray mb-2">{{ member.name }}</h3>
               <p class="text-brand-navy font-medium mb-3">{{ member.role }}</p>
               <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ member.bio }}</p>
@@ -318,7 +329,7 @@ const partners = [
             <img 
               :src="partner.logo" 
               :alt="partner.name"
-              class="h-16 mx-auto mb-4 object-contain"
+              class="mx-auto mb-6 h-24 w-full object-contain sm:h-28"
             />
             <h3 class="text-lg font-semibold text-brand-dark-gray mb-2">{{ partner.name }}</h3>
             <p class="text-gray-600 text-sm">{{ partner.type }}</p>
@@ -338,14 +349,14 @@ const partners = [
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <NuxtLink 
-            to="/about"
-            class="px-8 py-3 bg-neutral-900 text-white font-medium hover:bg-neutral-800 transition-colors inline-block text-center"
+            to="/about#contact"
+            class="inline-block px-8 py-3 bg-white text-brand-navy font-medium transition-colors hover:bg-neutral-100 text-center"
           >
             Contact Us
           </NuxtLink>
           <NuxtLink 
-            to="/about"
-            class="px-8 py-3 border border-neutral-300 text-neutral-900 font-medium hover:border-neutral-900 transition-colors inline-block text-center"
+            to="/volunteer"
+            class="inline-block px-8 py-3 border border-white text-white font-medium transition-colors hover:bg-white/10 text-center"
           >
             Careers
           </NuxtLink>
