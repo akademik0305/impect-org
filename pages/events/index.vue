@@ -80,7 +80,7 @@ const allEventsSorted = computed(() =>
 )
 
 function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString('en-GB', {
+  return new Date(`${dateString}T12:00:00`).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -111,16 +111,17 @@ function typeLabel(value: string) {
           Featured
         </h2>
         <div class="mt-6 grid gap-6 md:grid-cols-2">
-          <article
+          <NuxtLink
             v-for="event in featuredEvents"
             :key="event.id"
-            class="border border-neutral-200/90 bg-white"
+            :to="`/events/${event.slug}`"
+            class="group border border-neutral-200/90 bg-white transition hover:border-neutral-900/30 hover:shadow-md"
           >
             <div class="aspect-[2/1] overflow-hidden md:aspect-[16/9]">
               <img
                 :src="event.image"
                 :alt="event.title"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                 width="900"
                 height="450"
               >
@@ -130,7 +131,7 @@ function typeLabel(value: string) {
                 <span>{{ event.category }}</span>
                 <span>{{ typeLabel(event.pubType) }}</span>
               </div>
-              <h3 class="mt-2 text-lg font-medium text-neutral-900">
+              <h3 class="mt-2 text-lg font-medium text-neutral-900 group-hover:underline">
                 {{ event.title }}
               </h3>
               <p class="mt-2 line-clamp-2 text-sm text-neutral-600">
@@ -140,16 +141,11 @@ function typeLabel(value: string) {
                 {{ formatDate(event.date) }}
                 <span v-if="event.authors.length"> · {{ event.authors.join(', ') }}</span>
               </p>
-              <div class="mt-4">
-                <NuxtLink
-                  :to="`/events/${event.slug}`"
-                  class="inline-flex min-h-10 items-center justify-center bg-neutral-900 px-4 text-sm font-medium text-white transition hover:bg-neutral-800"
-                >
-                  Read more
-                </NuxtLink>
-              </div>
+              <span class="mt-4 inline-flex min-h-10 items-center justify-center bg-neutral-900 px-4 text-sm font-medium text-white transition group-hover:bg-neutral-800">
+                Read more
+              </span>
             </div>
-          </article>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -195,16 +191,17 @@ function typeLabel(value: string) {
           No events yet.
         </p>
         <div v-else class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article
+          <NuxtLink
             v-for="event in (upcomingEvents.length ? upcomingEvents : allEventsSorted)"
             :key="event.id"
-            class="flex flex-col border border-neutral-200/90 bg-white"
+            :to="`/events/${event.slug}`"
+            class="group flex flex-col border border-neutral-200/90 bg-white transition hover:border-neutral-900/30 hover:shadow-md"
           >
             <div class="aspect-[16/10] overflow-hidden">
               <img
                 :src="event.image"
                 :alt="event.title"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                 width="640"
                 height="400"
               >
@@ -214,7 +211,7 @@ function typeLabel(value: string) {
                 <span>{{ event.category }}</span>
                 <span>{{ typeLabel(event.pubType) }}</span>
               </div>
-              <h3 class="mt-2 text-base font-medium text-neutral-900">
+              <h3 class="mt-2 text-base font-medium text-neutral-900 group-hover:underline">
                 {{ event.title }}
               </h3>
               <p class="mt-2 line-clamp-2 flex-1 text-sm text-neutral-600">
@@ -223,14 +220,11 @@ function typeLabel(value: string) {
               <p class="mt-3 text-xs text-neutral-500">
                 {{ formatDate(event.date) }}
               </p>
-              <NuxtLink
-                :to="`/events/${event.slug}`"
-                class="mt-4 inline-flex min-h-10 items-center justify-center border border-neutral-900 px-4 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
-              >
+              <span class="mt-4 inline-flex min-h-10 items-center justify-center border border-neutral-900 px-4 text-sm font-medium text-neutral-900 transition group-hover:bg-neutral-900 group-hover:text-white">
                 Read more
-              </NuxtLink>
+              </span>
             </div>
-          </article>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -241,10 +235,11 @@ function typeLabel(value: string) {
           Past
         </h2>
         <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article
+          <NuxtLink
             v-for="event in pastEvents"
             :key="event.id"
-            class="border border-neutral-200/60 bg-neutral-50/80"
+            :to="`/events/${event.slug}`"
+            class="group border border-neutral-200/60 bg-neutral-50/80 transition hover:border-neutral-900/30"
           >
             <div class="aspect-[16/10] overflow-hidden opacity-90">
               <img
@@ -256,20 +251,17 @@ function typeLabel(value: string) {
               >
             </div>
             <div class="p-5">
-              <h3 class="text-base font-medium text-neutral-800">
+              <h3 class="text-base font-medium text-neutral-800 group-hover:underline">
                 {{ event.title }}
               </h3>
               <p class="mt-2 text-xs text-neutral-500">
                 {{ formatDate(event.date) }}
               </p>
-              <NuxtLink
-                :to="`/events/${event.slug}`"
-                class="mt-4 inline-block text-sm font-medium text-neutral-800 underline-offset-4 hover:underline"
-              >
+              <span class="mt-4 inline-block text-sm font-medium text-neutral-800 underline-offset-4 group-hover:underline">
                 Materials
-              </NuxtLink>
+              </span>
             </div>
-          </article>
+          </NuxtLink>
         </div>
       </div>
     </section>

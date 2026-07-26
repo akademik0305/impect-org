@@ -25,7 +25,7 @@ const typeLabels: Record<string, string> = {
 }
 
 function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('en-GB', {
+  return new Date(`${value}T12:00:00`).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -48,22 +48,28 @@ useHead({
   <article v-if="event" class="page-detail min-h-[60vh]">
     <header class="border-b border-neutral-200/80 bg-transparent py-10 sm:py-14">
       <div class="container max-w-3xl">
-        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          {{ typeLabels[event.pubType] || event.pubType }} · {{ event.category }}
+        <p class="section-eyebrow mb-3 text-neutral-500">
+          Event
         </p>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+          <span class="inline-block bg-neutral-100 px-2 py-1 font-medium text-neutral-800">
+            {{ typeLabels[event.pubType] || event.pubType }}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{{ event.category }}</span>
+          <span aria-hidden="true">·</span>
+          <time :datetime="event.date">{{ formatDate(event.date) }}</time>
+        </div>
         <h1 class="mt-3 text-balance text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl md:text-4xl">
           {{ event.title }}
         </h1>
-        <p class="mt-4 text-base leading-relaxed text-neutral-600">
+        <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-neutral-600">
           {{ event.abstract }}
         </p>
-        <ul class="mt-6 space-y-2 text-sm text-neutral-600">
-          <li>{{ formatDate(event.date) }}</li>
-          <li v-if="event.authors.length">
-            {{ event.authors.join(' · ') }}
-          </li>
-        </ul>
-        <div v-if="event.tags.length" class="mt-4 flex flex-wrap gap-2">
+        <p v-if="event.authors?.length" class="mt-4 text-sm text-neutral-600">
+          {{ event.authors.join(' · ') }}
+        </p>
+        <div v-if="event.tags?.length" class="mt-4 flex flex-wrap gap-2">
           <span
             v-for="tag in event.tags"
             :key="tag"
@@ -76,7 +82,7 @@ useHead({
     </header>
 
     <div class="container max-w-3xl py-10 sm:py-12">
-      <figure class="overflow-hidden border border-neutral-200/90">
+      <figure v-if="event.image" class="overflow-hidden border border-neutral-200/90">
         <img
           :src="event.image"
           :alt="event.title"
@@ -86,33 +92,46 @@ useHead({
         >
       </figure>
 
-      <div class="mt-10 space-y-6 text-base leading-relaxed text-neutral-700">
-        <p v-for="(para, i) in event.body" :key="i">
-          {{ para }}
-        </p>
+      <div v-if="event.body?.length" class="mt-10">
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-500">
+          About this event
+        </h2>
+        <div class="mt-4 space-y-6 text-base leading-relaxed text-neutral-700">
+          <p v-for="(para, i) in event.body" :key="i">
+            {{ para }}
+          </p>
+        </div>
       </div>
 
-      <div
+      <section
         v-if="relatedEvents.length"
-        class="mt-12 border-t border-neutral-200 pt-8"
+        class="mt-14 border-t border-neutral-200 pt-10"
       >
         <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-500">
           Related events
         </h2>
-        <ul class="mt-4 space-y-3">
+        <ul class="mt-6 grid gap-4 sm:grid-cols-3">
           <li v-for="item in relatedEvents" :key="item.slug">
             <NuxtLink
               :to="`/events/${item.slug}`"
-              class="text-sm font-medium text-neutral-900 underline-offset-4 hover:underline"
+              class="group block border border-neutral-200/90 bg-white p-4 transition hover:border-neutral-900/30"
             >
-              {{ item.title }}
+              <p class="text-xs text-neutral-500">
+                {{ typeLabels[item.pubType] || item.pubType }}
+              </p>
+              <p class="mt-2 text-sm font-medium leading-snug text-neutral-900 group-hover:underline">
+                {{ item.title }}
+              </p>
             </NuxtLink>
           </li>
         </ul>
-      </div>
+      </section>
 
       <div class="mt-12 flex flex-col gap-3 border-t border-neutral-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <NuxtLink to="/events" class="text-sm font-medium text-neutral-900 underline-offset-4 hover:underline">
+        <NuxtLink
+          to="/events"
+          class="text-sm font-medium text-neutral-900 underline-offset-4 hover:underline"
+        >
           ← All events
         </NuxtLink>
         <a
@@ -120,11 +139,24 @@ useHead({
           :href="event.downloadUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-10 items-center justify-center bg-neutral-900 px-6 text-sm font-medium text-white transition hover:bg-neutral-800"
+          class="inline-flex min-h-10 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
         >
           Open link
         </a>
+        <NuxtLink
+          v-else
+          to="/about#contact"
+          class="inline-flex min-h-10 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
+        >
+          Contact us
+        </NuxtLink>
       </div>
     </div>
   </article>
 </template>
+
+<style scoped>
+.page-detail {
+  min-height: 60vh;
+}
+</style>

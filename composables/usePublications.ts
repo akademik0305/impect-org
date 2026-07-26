@@ -22,21 +22,34 @@ export function usePublications() {
   }
 
   async function fetchBySlug(slug: string, includeUnpublished = false): Promise<Publication | null> {
+    const normalized = slug.trim()
+    if (!normalized) return null
+
     if (includeUnpublished) {
       const all = await fetchAll(true)
-      return all.find((publication) => publication.slug === slug) ?? null
+      return all.find((publication) => publication.slug === normalized) ?? null
     }
 
     try {
-      const data = await $fetch<DbPublication | null>(`/api/publications/by-slug/${encodeURIComponent(slug)}`)
-      if (!data) {
-        return getStaticPublicationBySlug(slug) ?? null
-      }
-      return mapPublication(data)
+      const data = await $fetch<DbPublication | null>(
+        `/api/publications/by-slug/${encodeURIComponent(normalized)}`,
+      )
+      if (data) return mapPublication(data)
+    }
+    catch (error) {
+      console.warn('[publications] by-slug failed, trying list fallback', error)
+    }
+
+    try {
+      const all = await fetchAll(false)
+      const found = all.find((publication) => publication.slug === normalized)
+      if (found) return found
     }
     catch {
-      return getStaticPublicationBySlug(slug) ?? null
+      // fall through to static
     }
+
+    return getStaticPublicationBySlug(normalized) ?? null
   }
 
   async function fetchById(id: number): Promise<DbPublication | null> {
