@@ -1,5 +1,6 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+// Nuxt application configuration
 import tailwindcss from "@tailwindcss/vite"
+import { fileURLToPath } from "node:url"
 
 export default defineNuxtConfig({
 	app: {
@@ -21,6 +22,15 @@ export default defineNuxtConfig({
 		adminEmail: '',
 		adminPassword: '',
 		sessionSecret: '',
+	},
+
+	nitro: {
+		publicAssets: [
+			{
+				dir: fileURLToPath(new URL('./assets/images/team', import.meta.url)),
+				baseURL: '/team',
+			},
+		],
 	},
 
 	vite: {

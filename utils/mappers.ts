@@ -1,5 +1,6 @@
 import type { Project, Publication } from '~/data/content'
-import type { DbProject, DbPublication, ProjectInput, PublicationInput } from '~/types/database'
+import type { TeamMember } from '~/data/team'
+import type { DbProject, DbPublication, DbTeamMember, ProjectInput, PublicationInput } from '~/types/database'
 
 export function mapProject(row: DbProject): Project {
   return {
@@ -16,6 +17,8 @@ export function mapProject(row: DbProject): Project {
     partner: row.partner,
     budget: row.budget,
     image: row.image,
+    pdfUrl: row.pdf_url ?? '',
+    pdfUrls: row.pdf_urls?.filter(Boolean) ?? (row.pdf_url ? [row.pdf_url] : []),
     category: row.category,
     progress: row.progress,
   }
@@ -39,6 +42,26 @@ export function mapPublication(row: DbPublication): Publication {
   }
 }
 
+export function mapTeamMember(row: DbTeamMember): TeamMember {
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    role: row.role,
+    bio: row.bio,
+    expertise: row.expertise ?? [],
+    education: row.education,
+    email: row.email,
+    phone: row.phone,
+    image: row.image,
+    imagePosition: row.image_position || 'object-top',
+    linkedin: row.linkedin,
+    twitter: row.twitter,
+    order: row.order,
+    published: row.published,
+  }
+}
+
 export function toDbProject(input: ProjectInput): ProjectInput {
   return {
     slug: input.slug,
@@ -53,6 +76,8 @@ export function toDbProject(input: ProjectInput): ProjectInput {
     partner: input.partner,
     budget: input.budget,
     image: input.image,
+    pdf_url: input.pdf_urls?.[0] ?? input.pdf_url ?? '',
+    pdf_urls: input.pdf_urls?.filter(Boolean) ?? (input.pdf_url ? [input.pdf_url] : []),
     category: input.category,
     progress: input.progress,
     published: input.published,

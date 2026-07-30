@@ -13,6 +13,8 @@ const toast = useToast()
 const uploading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 
+const fileName = computed(() => props.modelValue.split('/').pop() ?? '')
+
 async function onFileSelect(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
@@ -40,19 +42,38 @@ async function onFileSelect(event: Event) {
 function openPicker() {
   fileInput.value?.click()
 }
+
+function clear() {
+  emit('update:modelValue', '')
+}
 </script>
 
 <template>
-  <div class="space-y-3">
-    <label class="block text-xs font-medium text-neutral-600">
+  <div>
+    <label class="mb-2 block text-xs font-medium text-neutral-600">
       {{ label ?? 'PDF fayl' }}
     </label>
 
-    <p v-if="modelValue" class="truncate text-sm text-neutral-700">
-      {{ modelValue.split('/').pop() }}
-    </p>
+    <div class="border border-neutral-200 bg-white p-3">
+      <a
+        v-if="modelValue"
+        :href="modelValue"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-3 border border-neutral-200 bg-neutral-50 p-3 transition hover:border-neutral-900/30"
+      >
+        <span class="shrink-0 bg-neutral-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+          PDF
+        </span>
+        <span class="truncate text-sm text-neutral-700">{{ fileName }}</span>
+      </a>
+      <div
+        v-else
+        class="flex h-16 items-center justify-center border border-dashed border-neutral-300 bg-neutral-50 text-xs text-neutral-500"
+      >
+        PDF tanlanmagan
+      </div>
 
-    <div class="flex flex-wrap items-center gap-3">
       <input
         ref="fileInput"
         type="file"
@@ -60,25 +81,29 @@ function openPicker() {
         class="hidden"
         @change="onFileSelect"
       >
-      <UButton
-        type="button"
-        color="neutral"
-        variant="outline"
-        :loading="uploading"
-        @click="openPicker"
-      >
-        PDF yuklash
-      </UButton>
-    </div>
 
-    <div>
-      <label class="mb-1 block text-xs text-neutral-500">yoki URL kiriting</label>
-      <UInput
-        :model-value="modelValue"
-        placeholder="https://..."
-        class="w-full"
-        @update:model-value="emit('update:modelValue', $event)"
-      />
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <UButton
+          type="button"
+          size="sm"
+          color="neutral"
+          variant="outline"
+          :loading="uploading"
+          @click="openPicker"
+        >
+          {{ modelValue ? 'Almashtirish' : 'PDF yuklash' }}
+        </UButton>
+        <UButton
+          v-if="modelValue && !uploading"
+          type="button"
+          size="sm"
+          color="neutral"
+          variant="ghost"
+          @click="clear"
+        >
+          O'chirish
+        </UButton>
+      </div>
     </div>
   </div>
 </template>

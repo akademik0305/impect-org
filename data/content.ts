@@ -206,6 +206,8 @@ export type Project = {
   partner: string
   budget: string
   image: string
+  pdfUrl?: string
+  pdfUrls?: string[]
   category: string
   progress: number
 }

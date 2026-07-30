@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{
   modelValue: string
-  folder: 'projects' | 'publications'
+  folder: 'projects' | 'publications' | 'team'
   label?: string
 }>()
 
@@ -41,26 +41,36 @@ async function onFileSelect(event: Event) {
 function openPicker() {
   fileInput.value?.click()
 }
+
+function clear() {
+  emit('update:modelValue', '')
+}
 </script>
 
 <template>
-  <div class="space-y-3">
-    <label class="block text-xs font-medium text-neutral-600">
+  <div>
+    <label class="mb-2 block text-xs font-medium text-neutral-600">
       {{ label ?? 'Rasm' }}
     </label>
 
-    <div
-      v-if="modelValue"
-      class="overflow-hidden border border-neutral-200 bg-neutral-50"
-    >
-      <img
-        :src="modelValue"
-        alt="Preview"
-        class="aspect-[16/10] w-full max-h-48 object-cover"
+    <div class="border border-neutral-200 bg-white p-3">
+      <div
+        v-if="modelValue"
+        class="overflow-hidden border border-neutral-200 bg-neutral-50"
       >
-    </div>
+        <img
+          :src="modelValue"
+          alt="Preview"
+          class="aspect-[16/10] max-h-48 w-full object-cover"
+        >
+      </div>
+      <div
+        v-else
+        class="flex h-32 items-center justify-center border border-dashed border-neutral-300 bg-neutral-50 text-xs text-neutral-500"
+      >
+        Rasm tanlanmagan
+      </div>
 
-    <div class="flex flex-wrap items-center gap-3">
       <input
         ref="fileInput"
         type="file"
@@ -68,26 +78,29 @@ function openPicker() {
         class="hidden"
         @change="onFileSelect"
       >
-      <UButton
-        type="button"
-        color="neutral"
-        variant="outline"
-        :loading="uploading"
-        @click="openPicker"
-      >
-        Kompyuterdan yuklash
-      </UButton>
-      <span v-if="uploading" class="text-xs text-neutral-500">Yuklanmoqda…</span>
-    </div>
 
-    <div>
-      <label class="mb-1 block text-xs text-neutral-500">yoki URL kiriting</label>
-      <UInput
-        :model-value="modelValue"
-        placeholder="https://..."
-        class="w-full"
-        @update:model-value="emit('update:modelValue', $event)"
-      />
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <UButton
+          type="button"
+          size="sm"
+          color="neutral"
+          variant="outline"
+          :loading="uploading"
+          @click="openPicker"
+        >
+          {{ modelValue ? 'Almashtirish' : 'Kompyuterdan yuklash' }}
+        </UButton>
+        <UButton
+          v-if="modelValue && !uploading"
+          type="button"
+          size="sm"
+          color="neutral"
+          variant="ghost"
+          @click="clear"
+        >
+          O'chirish
+        </UButton>
+      </div>
     </div>
   </div>
 </template>

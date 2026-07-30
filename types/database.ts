@@ -12,6 +12,8 @@ export type DbProject = {
   partner: string
   budget: string
   image: string
+  pdf_url?: string
+  pdf_urls?: string[]
   category: string
   progress: number
   published: boolean
@@ -38,5 +40,26 @@ export type DbPublication = {
   updated_at?: string
 }
 
+export type DbTeamMember = {
+  id: number
+  slug: string
+  name: string
+  role: string
+  bio: string
+  expertise: string[]
+  education: string
+  email: string
+  phone: string
+  image: string
+  image_position: string
+  linkedin: string
+  twitter: string
+  order: number
+  published: boolean
+  created_at?: string
+  updated_at?: string
+}
+
 export type ProjectInput = Omit<DbProject, 'id' | 'created_at' | 'updated_at'>
 export type PublicationInput = Omit<DbPublication, 'id' | 'created_at' | 'updated_at'>
+export type TeamMemberInput = Omit<DbTeamMember, 'id' | 'created_at' | 'updated_at'>

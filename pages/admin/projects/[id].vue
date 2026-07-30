@@ -41,6 +41,7 @@ const form = reactive({
   partner: '',
   budget: '',
   image: '',
+  pdf_urls: ['', ''],
   category: categories[0],
   progress: 0,
   published: true,
@@ -69,6 +70,10 @@ watch(existing, (row) => {
     partner: row.partner,
     budget: row.budget,
     image: row.image,
+    pdf_urls: [
+      row.pdf_urls?.[0] ?? row.pdf_url ?? '',
+      row.pdf_urls?.[1] ?? '',
+    ],
     category: row.category,
     progress: row.progress,
     published: row.published,
@@ -84,6 +89,7 @@ watch(() => form.title, (title) => {
 async function save() {
   saving.value = true
   try {
+    const pdfUrls = form.pdf_urls.map(url => url.trim()).filter(Boolean)
     const payload = {
       slug: form.slug.trim(),
       title: form.title.trim(),
@@ -97,6 +103,8 @@ async function save() {
       partner: form.partner.trim(),
       budget: form.budget.trim(),
       image: form.image.trim(),
+      pdf_url: pdfUrls[0] ?? '',
+      pdf_urls: pdfUrls,
       category: form.category,
       progress: Number(form.progress),
       published: form.published,
@@ -203,6 +211,10 @@ async function save() {
         </div>
       </div>
       <AdminImageUpload v-model="form.image" folder="projects" label="Rasm" />
+      <div class="grid gap-5 sm:grid-cols-2">
+        <AdminFileUpload v-model="form.pdf_urls[0]" label="Project PDF 1" />
+        <AdminFileUpload v-model="form.pdf_urls[1]" label="Project PDF 2" />
+      </div>
       <div>
         <label class="mb-1 block text-xs font-medium text-neutral-600">Body (one paragraph per line)</label>
         <UTextarea v-model="form.bodyText" :rows="5" class="w-full" />

@@ -2,7 +2,7 @@ const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 const PDF_TYPES = ['application/pdf']
 
 export function useMediaUpload() {
-  async function uploadImage(file: File, folder: 'projects' | 'publications') {
+  async function uploadImage(file: File, folder: 'projects' | 'publications' | 'team') {
     await ensureAuthSession()
 
     if (!IMAGE_TYPES.includes(file.type)) {

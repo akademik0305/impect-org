@@ -26,7 +26,12 @@
     "category": "Education",
     "progress": 65,
     "published": true,
-    "updated_at": "2026-07-22T15:30:52.386Z"
+    "updated_at": "2026-07-30T15:27:28.382Z",
+    "pdf_url": "/uploads/documents/1785424589937-4d04ccf5.pdf",
+    "pdf_urls": [
+      "/uploads/documents/1785424589937-4d04ccf5.pdf",
+      "/uploads/documents/1785425240409-1fe34a8e.pdf"
+    ]
   },
   {
     "id": 2,

@@ -35,6 +35,12 @@ const relatedProjects = computed(() =>
     .slice(0, 3),
 )
 
+const projectPdfUrls = computed(() => {
+  const urls = project.value?.pdfUrls?.filter(Boolean) ?? []
+  if (urls.length) return urls
+  return project.value?.pdfUrl ? [project.value.pdfUrl] : []
+})
+
 useHead({
   title: `${project.value.title} · Impect`,
   meta: [{ name: 'description', content: project.value.description }],
@@ -137,6 +143,15 @@ useHead({
             {{ para }}
           </p>
         </div>
+        <a
+          v-if="projectPdfUrls[0]"
+          :href="projectPdfUrls[0]"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex min-h-11 items-center justify-center bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-800"
+        >
+          Download project PDF 1
+        </a>
       </div>
 
       <div class="mt-10">
@@ -151,6 +166,15 @@ useHead({
             {{ h }}
           </li>
         </ul>
+        <a
+          v-if="projectPdfUrls[1]"
+          :href="projectPdfUrls[1]"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex min-h-11 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
+        >
+          Download project PDF 2
+        </a>
       </div>
 
       <section

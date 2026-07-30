@@ -6,18 +6,21 @@ definePageMeta({
 
 const { fetchAll: fetchProjects } = useProjects()
 const { fetchAll: fetchEvents } = usePublications()
+const { fetchAll: fetchTeam } = useTeamMembers()
 const { fetchAll: fetchMessages } = useMessages()
 
 const { data: stats, pending, error, refresh } = useAdminData('admin-stats', async () => {
-  const [projects, events, messages] = await Promise.all([
+  const [projects, events, team, messages] = await Promise.all([
     fetchProjects(true),
     fetchEvents(true),
+    fetchTeam(true),
     fetchMessages(),
   ])
   return {
     projects: projects.length,
     events: events.length,
     featured: events.filter((p) => p.featured).length,
+    team: team.length,
     messages: messages.length,
   }
 })
@@ -55,7 +58,7 @@ const { data: stats, pending, error, refresh } = useAdminData('admin-stats', asy
       </button>
     </div>
 
-    <div v-else class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div v-else class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       <div class="border border-neutral-200 bg-white p-5">
         <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Projects</p>
         <p class="mt-2 text-3xl font-semibold text-neutral-900">{{ stats?.projects ?? 0 }}</p>
@@ -73,6 +76,13 @@ const { data: stats, pending, error, refresh } = useAdminData('admin-stats', asy
       <div class="border border-neutral-200 bg-white p-5">
         <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Featured events</p>
         <p class="mt-2 text-3xl font-semibold text-neutral-900">{{ stats?.featured ?? 0 }}</p>
+      </div>
+      <div class="border border-neutral-200 bg-white p-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Team</p>
+        <p class="mt-2 text-3xl font-semibold text-neutral-900">{{ stats?.team ?? 0 }}</p>
+        <NuxtLink to="/admin/team" class="mt-3 inline-block text-sm text-neutral-700 underline">
+          Manage →
+        </NuxtLink>
       </div>
       <div class="border border-neutral-200 bg-white p-5">
         <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Messages</p>

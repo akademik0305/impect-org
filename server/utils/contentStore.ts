@@ -3,19 +3,22 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createError } from 'h3'
 import { projects as staticProjects, publications as staticPublications } from '~/data/content'
-import type { DbProject, DbPublication, ProjectInput, PublicationInput } from '~/types/database'
+import { staticTeamMembers } from '~/data/team'
+import type { DbProject, DbPublication, DbTeamMember, ProjectInput, PublicationInput, TeamMemberInput } from '~/types/database'
 import { getBundledDataDir, getRuntimeDataDir } from '~/server/utils/dataDir'
 
-type ContentKind = 'projects' | 'publications'
+type ContentKind = 'projects' | 'publications' | 'team'
 
 type ContentRecordMap = {
   projects: DbProject
   publications: DbPublication
+  team: DbTeamMember
 }
 
 type ContentInputMap = {
   projects: ProjectInput
   publications: PublicationInput
+  team: TeamMemberInput
 }
 
 function getRuntimeFilePath(kind: ContentKind) {
@@ -41,6 +44,8 @@ function toDbProjects(): DbProject[] {
     partner: project.partner,
     budget: project.budget,
     image: project.image,
+    pdf_url: project.pdfUrls?.[0] ?? project.pdfUrl ?? '',
+    pdf_urls: project.pdfUrls?.filter(Boolean) ?? (project.pdfUrl ? [project.pdfUrl] : []),
     category: project.category,
     progress: project.progress,
     published: true,
@@ -66,9 +71,32 @@ function toDbPublications(): DbPublication[] {
   }))
 }
 
+function toDbTeam(): DbTeamMember[] {
+  return staticTeamMembers.map((member) => ({
+    id: member.id,
+    slug: member.slug,
+    name: member.name,
+    role: member.role,
+    bio: member.bio,
+    expertise: member.expertise,
+    education: member.education,
+    email: member.email,
+    phone: member.phone,
+    image: member.image,
+    image_position: member.imagePosition,
+    linkedin: member.linkedin,
+    twitter: member.twitter,
+    order: member.order,
+    published: member.published,
+  }))
+}
+
 function getSeedData<K extends ContentKind>(kind: K): ContentRecordMap[K][] {
   if (kind === 'projects') {
     return toDbProjects() as ContentRecordMap[K][]
+  }
+  if (kind === 'team') {
+    return toDbTeam() as ContentRecordMap[K][]
   }
   return toDbPublications() as ContentRecordMap[K][]
 }
@@ -100,6 +128,9 @@ export async function listContent<K extends ContentKind>(kind: K, includeUnpubli
   const filtered = includeUnpublished ? items : items.filter((item) => item.published)
   if (kind === 'projects') {
     return [...filtered].sort((left, right) => left.id - right.id) as ContentRecordMap[K][]
+  }
+  if (kind === 'team') {
+    return [...filtered].sort((left, right) => left.order - right.order) as ContentRecordMap[K][]
   }
   return [...filtered].sort((left, right) => right.date.localeCompare(left.date)) as ContentRecordMap[K][]
 }

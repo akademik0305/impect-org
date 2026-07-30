@@ -49,7 +49,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'File va folder majburiy' })
   }
 
-  if (!['projects', 'publications', 'documents'].includes(folder)) {
+  if (!['projects', 'publications', 'team', 'documents'].includes(folder)) {
     throw createError({ statusCode: 400, statusMessage: 'Noto‘g‘ri upload papkasi' })
   }
 
