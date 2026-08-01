@@ -22,6 +22,7 @@ export type Publication = {
   image: string
   pubType: string
   downloadUrl: string
+  pdfUrls?: string[]
   tags: string[]
 }
 

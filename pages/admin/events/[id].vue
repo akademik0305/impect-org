@@ -42,7 +42,7 @@ const form = reactive({
   featured: false,
   image: '',
   pub_type: 'report',
-  download_url: '',
+  pdf_urls: ['', ''],
   tagsText: '',
   published: true,
 })
@@ -68,7 +68,10 @@ watch(existing, (row) => {
     featured: row.featured,
     image: row.image,
     pub_type: row.pub_type,
-    download_url: row.download_url,
+    pdf_urls: [
+      row.pdf_urls?.[0] ?? (row.download_url && row.download_url !== '#' ? row.download_url : '') ?? '',
+      row.pdf_urls?.[1] ?? '',
+    ],
     tagsText: arrayToLines(row.tags),
     published: row.published,
   })
@@ -83,6 +86,7 @@ watch(() => form.title, (title) => {
 async function save() {
   saving.value = true
   try {
+    const pdfUrls = form.pdf_urls.map(url => url.trim()).filter(Boolean)
     const payload = {
       slug: form.slug.trim(),
       title: form.title.trim(),
@@ -94,7 +98,8 @@ async function save() {
       featured: form.featured,
       image: form.image.trim(),
       pub_type: form.pub_type,
-      download_url: form.download_url.trim(),
+      download_url: pdfUrls[0] ?? '',
+      pdf_urls: pdfUrls,
       tags: linesToArray(form.tagsText),
       published: form.published,
     }
@@ -178,7 +183,10 @@ async function save() {
         <UInput v-model="form.date" type="date" required class="w-full" />
       </div>
       <AdminImageUpload v-model="form.image" folder="publications" label="Rasm" />
-      <AdminFileUpload v-model="form.download_url" label="PDF (Download)" />
+      <div class="grid gap-5 sm:grid-cols-2">
+        <AdminFileUpload v-model="form.pdf_urls[0]" label="Event PDF 1" />
+        <AdminFileUpload v-model="form.pdf_urls[1]" label="Event PDF 2" />
+      </div>
       <div>
         <label class="mb-1 block text-xs font-medium text-neutral-600">Body (one paragraph per line)</label>
         <UTextarea v-model="form.bodyText" :rows="5" class="w-full" />

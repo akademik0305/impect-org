@@ -37,7 +37,9 @@ export function mapPublication(row: DbPublication): Publication {
     featured: row.featured,
     image: row.image,
     pubType: row.pub_type,
-    downloadUrl: row.download_url,
+    downloadUrl: row.pdf_urls?.[0] ?? row.download_url ?? '',
+    pdfUrls: row.pdf_urls?.filter(Boolean)
+      ?? (row.download_url && row.download_url !== '#' ? [row.download_url] : []),
     tags: row.tags ?? [],
   }
 }
@@ -96,7 +98,9 @@ export function toDbPublication(input: PublicationInput): PublicationInput {
     featured: input.featured,
     image: input.image,
     pub_type: input.pub_type,
-    download_url: input.download_url,
+    download_url: input.pdf_urls?.[0] ?? input.download_url ?? '',
+    pdf_urls: input.pdf_urls?.filter(Boolean)
+      ?? (input.download_url && input.download_url !== '#' ? [input.download_url] : []),
     tags: input.tags ?? [],
     published: input.published,
   }

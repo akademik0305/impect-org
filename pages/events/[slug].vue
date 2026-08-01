@@ -38,6 +38,13 @@ const relatedEvents = computed(() =>
     .slice(0, 3),
 )
 
+const eventPdfUrls = computed(() => {
+  const urls = event.value?.pdfUrls?.filter(Boolean) ?? []
+  if (urls.length) return urls
+  const legacy = event.value?.downloadUrl
+  return legacy && legacy !== '#' ? [legacy] : []
+})
+
 useHead({
   title: `${event.value.title} · Impect`,
   meta: [{ name: 'description', content: event.value.abstract }],
@@ -92,15 +99,35 @@ useHead({
         >
       </figure>
 
-      <div v-if="event.body?.length" class="mt-10">
+      <div class="mt-10">
         <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-500">
           About this event
         </h2>
-        <div class="mt-4 space-y-6 text-base leading-relaxed text-neutral-700">
+        <div v-if="event.body?.length" class="mt-4 space-y-6 text-base leading-relaxed text-neutral-700">
           <p v-for="(para, i) in event.body" :key="i">
             {{ para }}
           </p>
         </div>
+        <a
+          v-if="eventPdfUrls[0]"
+          :href="eventPdfUrls[0]"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex min-h-11 items-center justify-center bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-800"
+        >
+          Download event PDF 1
+        </a>
+      </div>
+
+      <div v-if="eventPdfUrls[1]" class="mt-10">
+        <a
+          :href="eventPdfUrls[1]"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
+        >
+          Download event PDF 2
+        </a>
       </div>
 
       <section
@@ -134,17 +161,7 @@ useHead({
         >
           ← All events
         </NuxtLink>
-        <a
-          v-if="event.downloadUrl && event.downloadUrl !== '#'"
-          :href="event.downloadUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-10 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
-        >
-          Open link
-        </a>
         <NuxtLink
-          v-else
           to="/about#contact"
           class="inline-flex min-h-10 items-center justify-center border border-neutral-900 px-5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
         >

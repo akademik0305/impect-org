@@ -34,6 +34,7 @@ export type DbPublication = {
   image: string
   pub_type: string
   download_url: string
+  pdf_urls?: string[]
   tags: string[]
   published: boolean
   created_at?: string

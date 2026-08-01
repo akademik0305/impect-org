@@ -65,7 +65,9 @@ function toDbPublications(): DbPublication[] {
     featured: publication.featured,
     image: publication.image,
     pub_type: publication.pubType,
-    download_url: publication.downloadUrl,
+    download_url: publication.pdfUrls?.[0] ?? publication.downloadUrl ?? '',
+    pdf_urls: publication.pdfUrls?.filter(Boolean)
+      ?? (publication.downloadUrl && publication.downloadUrl !== '#' ? [publication.downloadUrl] : []),
     tags: publication.tags,
     published: true,
   }))
