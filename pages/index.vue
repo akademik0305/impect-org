@@ -142,8 +142,8 @@ const teamMembers = [
 ]
 
 const heroSide = fakeImg('hero-side', 900, 600)
-const aboutGridA = fakeImg('about-grid-a', 500, 500)
-const aboutGridB = fakeImg('about-grid-b', 500, 500)
+const aboutGridA = '/images/about-speaker.webp'
+const aboutGridB = '/images/about-group.webp'
 </script>
 
 <template>
@@ -441,9 +441,9 @@ const aboutGridB = fakeImg('about-grid-b', 500, 500)
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <img :src="aboutGridA" alt="" class="aspect-square w-full object-cover sm:aspect-[4/5]" width="500"
+            <img :src="aboutGridA" alt="Speaker presenting at an IMPECT workshop" class="aspect-square w-full object-cover sm:aspect-[4/5]" width="500"
               height="500">
-            <img :src="aboutGridB" alt=""
+            <img :src="aboutGridB" alt="Participants of an IMPECT training"
               class="aspect-square w-full translate-y-4 object-cover sm:aspect-[4/5] sm:translate-y-8" width="500"
               height="500">
           </div>
