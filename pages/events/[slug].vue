@@ -89,15 +89,7 @@ useHead({
     </header>
 
     <div class="container max-w-3xl py-10 sm:py-12">
-      <figure v-if="event.image" class="overflow-hidden border border-neutral-200/90">
-        <img
-          :src="event.image"
-          :alt="event.title"
-          class="aspect-[16/9] w-full object-cover"
-          width="1200"
-          height="675"
-        >
-      </figure>
+      <BaseGallery :image="event.image" :images="event.images" :title="event.title" />
 
       <div class="mt-10">
         <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-500">

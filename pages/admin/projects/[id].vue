@@ -41,6 +41,7 @@ const form = reactive({
   partner: '',
   budget: '',
   image: '',
+  images: [] as string[],
   pdf_urls: ['', ''],
   category: categories[0],
   progress: 0,
@@ -70,6 +71,7 @@ watch(existing, (row) => {
     partner: row.partner,
     budget: row.budget,
     image: row.image,
+    images: [...(row.images ?? [])],
     pdf_urls: [
       row.pdf_urls?.[0] ?? row.pdf_url ?? '',
       row.pdf_urls?.[1] ?? '',
@@ -103,6 +105,7 @@ async function save() {
       partner: form.partner.trim(),
       budget: form.budget.trim(),
       image: form.image.trim(),
+      images: form.images.filter(Boolean),
       pdf_url: pdfUrls[0] ?? '',
       pdf_urls: pdfUrls,
       category: form.category,
@@ -210,7 +213,8 @@ async function save() {
           <UInput v-model.number="form.progress" type="number" min="0" max="100" class="w-full" />
         </div>
       </div>
-      <AdminImageUpload v-model="form.image" folder="projects" label="Rasm" />
+      <AdminImageUpload v-model="form.image" folder="projects" label="Main image" />
+      <AdminGalleryUpload v-model="form.images" folder="projects" label="Gallery (extra images)" />
       <div class="grid gap-5 sm:grid-cols-2">
         <AdminFileUpload v-model="form.pdf_urls[0]" label="Project PDF 1" />
         <AdminFileUpload v-model="form.pdf_urls[1]" label="Project PDF 2" />

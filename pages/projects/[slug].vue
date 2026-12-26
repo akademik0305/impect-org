@@ -73,15 +73,7 @@ useHead({
     </header>
 
     <div class="container max-w-3xl py-10 sm:py-12">
-      <figure class="overflow-hidden border border-neutral-200/90">
-        <img
-          :src="project.image"
-          :alt="project.title"
-          class="aspect-[16/9] w-full object-cover"
-          width="1200"
-          height="675"
-        >
-      </figure>
+      <BaseGallery :image="project.image" :images="project.images" :title="project.title" />
 
       <dl class="mt-10 grid gap-4 border border-neutral-200/90 bg-white p-5 text-sm sm:grid-cols-2">
         <div>

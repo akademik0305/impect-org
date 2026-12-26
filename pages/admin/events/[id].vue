@@ -41,6 +41,7 @@ const form = reactive({
   date: '',
   featured: false,
   image: '',
+  images: [] as string[],
   pub_type: 'report',
   pdf_urls: ['', ''],
   tagsText: '',
@@ -67,6 +68,7 @@ watch(existing, (row) => {
     date: row.date,
     featured: row.featured,
     image: row.image,
+    images: [...(row.images ?? [])],
     pub_type: row.pub_type,
     pdf_urls: [
       row.pdf_urls?.[0] ?? (row.download_url && row.download_url !== '#' ? row.download_url : '') ?? '',
@@ -97,6 +99,7 @@ async function save() {
       date: form.date,
       featured: form.featured,
       image: form.image.trim(),
+      images: form.images.filter(Boolean),
       pub_type: form.pub_type,
       download_url: pdfUrls[0] ?? '',
       pdf_urls: pdfUrls,
@@ -182,7 +185,8 @@ async function save() {
         <label class="mb-1 block text-xs font-medium text-neutral-600">Date *</label>
         <UInput v-model="form.date" type="date" required class="w-full" />
       </div>
-      <AdminImageUpload v-model="form.image" folder="publications" label="Rasm" />
+      <AdminImageUpload v-model="form.image" folder="publications" label="Main image" />
+      <AdminGalleryUpload v-model="form.images" folder="publications" label="Gallery (extra images)" />
       <div class="grid gap-5 sm:grid-cols-2">
         <AdminFileUpload v-model="form.pdf_urls[0]" label="Event PDF 1" />
         <AdminFileUpload v-model="form.pdf_urls[1]" label="Event PDF 2" />

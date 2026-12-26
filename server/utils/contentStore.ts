@@ -44,6 +44,7 @@ function toDbProjects(): DbProject[] {
     partner: project.partner,
     budget: project.budget,
     image: project.image,
+    images: project.images?.filter(Boolean) ?? [],
     pdf_url: project.pdfUrls?.[0] ?? project.pdfUrl ?? '',
     pdf_urls: project.pdfUrls?.filter(Boolean) ?? (project.pdfUrl ? [project.pdfUrl] : []),
     category: project.category,
@@ -64,6 +65,7 @@ function toDbPublications(): DbPublication[] {
     date: publication.date,
     featured: publication.featured,
     image: publication.image,
+    images: publication.images?.filter(Boolean) ?? [],
     pub_type: publication.pubType,
     download_url: publication.pdfUrls?.[0] ?? publication.downloadUrl ?? '',
     pdf_urls: publication.pdfUrls?.filter(Boolean)

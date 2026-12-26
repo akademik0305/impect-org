@@ -12,6 +12,7 @@ export type DbProject = {
   partner: string
   budget: string
   image: string
+  images?: string[]
   pdf_url?: string
   pdf_urls?: string[]
   category: string
@@ -32,6 +33,7 @@ export type DbPublication = {
   date: string
   featured: boolean
   image: string
+  images?: string[]
   pub_type: string
   download_url: string
   pdf_urls?: string[]

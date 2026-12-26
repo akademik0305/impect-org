@@ -17,6 +17,7 @@ export function mapProject(row: DbProject): Project {
     partner: row.partner,
     budget: row.budget,
     image: row.image,
+    images: row.images?.filter(Boolean) ?? [],
     pdfUrl: row.pdf_url ?? '',
     pdfUrls: row.pdf_urls?.filter(Boolean) ?? (row.pdf_url ? [row.pdf_url] : []),
     category: row.category,
@@ -36,6 +37,7 @@ export function mapPublication(row: DbPublication): Publication {
     date: row.date,
     featured: row.featured,
     image: row.image,
+    images: row.images?.filter(Boolean) ?? [],
     pubType: row.pub_type,
     downloadUrl: row.pdf_urls?.[0] ?? row.download_url ?? '',
     pdfUrls: row.pdf_urls?.filter(Boolean)
@@ -78,6 +80,7 @@ export function toDbProject(input: ProjectInput): ProjectInput {
     partner: input.partner,
     budget: input.budget,
     image: input.image,
+    images: input.images?.filter(Boolean) ?? [],
     pdf_url: input.pdf_urls?.[0] ?? input.pdf_url ?? '',
     pdf_urls: input.pdf_urls?.filter(Boolean) ?? (input.pdf_url ? [input.pdf_url] : []),
     category: input.category,
@@ -97,6 +100,7 @@ export function toDbPublication(input: PublicationInput): PublicationInput {
     date: input.date,
     featured: input.featured,
     image: input.image,
+    images: input.images?.filter(Boolean) ?? [],
     pub_type: input.pub_type,
     download_url: input.pdf_urls?.[0] ?? input.download_url ?? '',
     pdf_urls: input.pdf_urls?.filter(Boolean)

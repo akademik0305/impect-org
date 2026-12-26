@@ -22,6 +22,7 @@ export type Publication = {
   image: string
   pubType: string
   downloadUrl: string
+  images?: string[]
   pdfUrls?: string[]
   tags: string[]
 }
@@ -208,6 +209,7 @@ export type Project = {
   budget: string
   image: string
   pdfUrl?: string
+  images?: string[]
   pdfUrls?: string[]
   category: string
   progress: number
